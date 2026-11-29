@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Portfolio architecture</title>
+  <desc id="d">A pull request to GitHub runs CI. Merging to main runs GitHub Actions, which builds the Astro site and uploads it to Azure Static Web Apps. Visitors resolve martyneast.co.uk and www through Azure DNS, delegated from the 123-reg registrar, and reach the Static Web App over HTTPS. Subscription level governance applies a tag policy and a monthly budget.</desc>
+  <style>
+    .bg { fill: #fbfaf8; }
+    .box { fill: #ffffff; stroke: #c9c4bc; stroke-width: 1.5; }
+    .key { fill: #e8f3f1; stroke: #0f766e; stroke-width: 1.5; }
+    .zone { fill: none; stroke: #a8a29e; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .h { fill: #1c1917; font-size: 14px; font-weight: 600; }
+    .s { fill: #57534e; font-size: 12px; }
+    .z { fill: #78716c; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+    .line { stroke: #57534e; stroke-width: 1.5; fill: none; }
+    .head { fill: #57534e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1a1816; }
+      .box { fill: #23201d; stroke: #4a4540; }
+      .key { fill: #12302c; stroke: #2dd4bf; }
+      .zone { stroke: #57534e; }
+      .h { fill: #f5f5f4; }
+      .s { fill: #a8a29e; }
+      .z { fill: #a8a29e; }
+      .line { stroke: #a8a29e; }
+      .head { fill: #a8a29e; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="380" rx="12"/>
+
+  <!-- GitHub zone -->
+  <rect class="zone" x="20" y="34" width="220" height="230" rx="10"/>
+  <text class="z" x="34" y="54">GitHub</text>
+  <rect class="box" x="40" y="68" width="180" height="62" rx="8"/>
+  <text class="h" x="56" y="94">portfolio-site repo</text>
+  <text class="s" x="56" y="114">PR, CI build, protected main</text>
+  <rect class="box" x="40" y="180" width="180" height="62" rx="8"/>
+  <text class="h" x="56" y="206">GitHub Actions</text>
+  <text class="s" x="56" y="226">build, deploy, uptime check</text>
+  <path class="line" d="M130 130 V178" marker-end="url(#a)"/>
+  <text class="s" x="138" y="159">merge</text>
+
+  <!-- Azure zone -->
+  <rect class="zone" x="300" y="34" width="440" height="230" rx="10"/>
+  <text class="z" x="314" y="54">Azure, rg-portfolio-prod</text>
+  <rect class="key" x="320" y="180" width="200" height="62" rx="8"/>
+  <text class="h" x="336" y="206">Static Web App (Free)</text>
+  <text class="s" x="336" y="226">edge hosting, managed TLS</text>
+  <rect class="box" x="540" y="68" width="180" height="62" rx="8"/>
+  <text class="h" x="556" y="94">Azure DNS zone</text>
+  <text class="s" x="556" y="114">apex alias, www CNAME</text>
+  <path class="line" d="M220 211 H318" marker-end="url(#a)"/>
+  <text class="s" x="232" y="202">upload dist/</text>
+  <path class="line" d="M600 130 C600 180 560 211 522 211" marker-end="url(#a)"/>
+  <text class="s" x="604" y="170">resolves to</text>
+
+  <!-- Visitors and registrar -->
+  <rect class="box" x="320" y="68" width="180" height="62" rx="8"/>
+  <text class="h" x="336" y="94">123-reg</text>
+  <text class="s" x="336" y="114">registrar, NS delegation</text>
+  <path class="line" d="M500 99 H538" marker-end="url(#a)"/>
+
+  <rect class="box" x="300" y="300" width="240" height="56" rx="8"/>
+  <text class="h" x="316" y="324">Visitors</text>
+  <text class="s" x="316" y="343">https://martyneast.co.uk</text>
+  <path class="line" d="M420 298 V244" marker-end="url(#a)"/>
+
+  <!-- Governance -->
+  <rect class="box" x="20" y="300" width="250" height="56" rx="8"/>
+  <text class="h" x="36" y="324">Subscription governance</text>
+  <text class="s" x="36" y="343">tag policy, £10 budget alerts</text>
+</svg>

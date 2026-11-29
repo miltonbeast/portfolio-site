@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib';
+
+const projects = await getProjects();
+---
+<Base title="Projects" description="Projects by Martyn East, each with a case study and, where there is one, a live demo.">
+  <section class="hero">
+    <p class="eyebrow">Projects</p>
+    <h1>Things I've built</h1>
+    <p class="lead">Each project runs independently on its own infrastructure. Every one has a case study covering the problem, the architecture, how it is deployed, secured and monitored, and what it costs to run.</p>
+  </section>
+  <section aria-label="Project list">
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} headingLevel="h2" />)}
+    </div>
+  </section>
+</Base>

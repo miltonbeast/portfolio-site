@@ -1,0 +1,9 @@
+---
+import { profile } from '../data/profile';
+const { github, linkedin, email } = profile.links;
+---
+<div class="actions">
+  {email && <a class="button primary" href={`mailto:${email}`}>Email me</a>}
+  {linkedin && <a class="button" href={linkedin} rel="me">LinkedIn</a>}
+  {github && <a class="button" href={github} rel="me">GitHub</a>}
+</div>

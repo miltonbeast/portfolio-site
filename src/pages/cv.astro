@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { getProjects, statusLabel } from '../lib';
+
+const projects = await getProjects();
+const { github, linkedin, email } = profile.links;
+const site = Astro.site!.host;
+---
+<Base title="CV" description={`CV of ${profile.name}: experience, skills and projects.`} noindex={profile.experience.length === 0}>
+  <div class="cv">
+    <section class="hero">
+      <h1>{profile.name}</h1>
+      <p class="lead">{profile.headline}</p>
+      <p class="contact">
+        {profile.location && <span>{profile.location}</span>}
+        <a href={Astro.site}>{site}</a>
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        {linkedin && <a href={linkedin}>LinkedIn</a>}
+        {github && <a href={github}>{github.replace('https://', '')}</a>}
+      </p>
+      <p class="no-print muted">This page prints cleanly. Use your browser's print option to save it as a PDF.</p>
+    </section>
+
+    <section aria-labelledby="cv-profile">
+      <h2 id="cv-profile">Profile</h2>
+      <div class="prose">
+        <p>{profile.intro}</p>
+        {profile.about.map((para) => <p>{para}</p>)}
+      </div>
+    </section>
+
+    {profile.experience.length > 0 && (
+      <section aria-labelledby="cv-experience">
+        <h2 id="cv-experience">Experience</h2>
+        <ol class="timeline">
+          {profile.experience.map((role) => (
+            <li>
+              <span class="when">{role.start} to {role.end ?? 'now'}</span>
+              <h3>{role.title}, {role.organisation}</h3>
+              <p class="muted">{role.summary}</p>
+              {role.highlights && role.highlights.length > 0 && <ul>{role.highlights.map((h) => <li>{h}</li>)}</ul>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {projects.length > 0 && (
+      <section aria-labelledby="cv-projects">
+        <h2 id="cv-projects">Selected projects</h2>
+        <ul class="prose">
+          {projects.map((p) => (
+            <li><a href={`/projects/${p.id}`}>{p.data.title}</a> ({statusLabel[p.data.status]}): {p.data.summary}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {profile.skills.length > 0 && (
+      <section aria-labelledby="cv-skills">
+        <h2 id="cv-skills">Skills</h2>
+        <div class="skills">
+          {profile.skills.map((group) => (
+            <div>
+              <h3>{group.name}</h3>
+              <ul class="tags">{group.items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {profile.qualifications.length > 0 && (
+      <section aria-labelledby="cv-quals">
+        <h2 id="cv-quals">Qualifications and certifications</h2>
+        <ul class="prose">
+          {profile.qualifications.map((q) => <li>{q.name}, {q.issuer}{q.year && ` (${q.year})`}</li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
