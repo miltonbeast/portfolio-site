@@ -37,12 +37,12 @@ jobs:
           problems=()
           url="https://$DOMAIN/"
 
-          code=$(curl -sS -o page.html -w '%{http_code}' --max-time 20 --retry 2 "$url" || echo 000)
+          code=$(curl -sS -o page.html -w '%{http_code}' --max-time 20 --retry 2 "$url" || true)
           [[ "$code" == "200" ]] || problems+=("$url returned HTTP $code (expected 200)")
           grep -q "Martyn East" page.html 2>/dev/null || problems+=("$url did not contain the expected page content")
 
           for from in "https://www.$DOMAIN/" "http://$DOMAIN/"; do
-            read -r code location < <(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$from" || echo "000 -")
+            read -r code location < <(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' --max-time 20 "$from" || echo "000 -")
             if [[ ! "$code" =~ ^30[1278]$ || "$location" != "$url" ]]; then
               problems+=("$from returned $code to '$location' (expected a redirect to $url)")
             fi
