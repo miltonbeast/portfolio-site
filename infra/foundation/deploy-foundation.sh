@@ -5,6 +5,7 @@
 # Usage:
 #   ./deploy-foundation.sh            # preview (what-if), then ask to deploy
 #   EMPLOYER_DOMAINS="contoso.com" ./deploy-foundation.sh
+#   ALERT_EMAIL="me@example.com" ./deploy-foundation.sh   # skip the email question
 #
 # EMPLOYER_DOMAINS: optional space separated list of work email domains.
 # If the signed in account matches one, the script stops.
@@ -17,10 +18,6 @@ DEPLOYMENT_NAME="foundation-$(date +%Y%m%d%H%M%S)"
 
 command -v az >/dev/null || { echo "Azure CLI not found. Install it: https://learn.microsoft.com/cli/azure/install-azure-cli"; exit 1; }
 
-if grep -q 'REPLACE_WITH_PERSONAL_EMAIL' main.bicepparam; then
-  echo "Edit main.bicepparam and set alertEmails to your personal email address first."
-  exit 1
-fi
 
 if ! az account show >/dev/null 2>&1; then
   echo "Not signed in. Run: az login"
@@ -47,6 +44,23 @@ done
 
 read -r -p "Is this your PERSONAL subscription, with no link to your employer? Type 'personal' to continue: " answer
 [[ "$answer" == "personal" ]] || { echo "Cancelled."; exit 1; }
+
+# Budget alert email: asked for each run so it never lands in Git.
+# Set ALERT_EMAIL beforehand to skip the question.
+if [[ -z "${ALERT_EMAIL:-}" ]]; then
+  read -r -p "Personal email address for budget alerts: " ALERT_EMAIL
+fi
+if [[ ! "$ALERT_EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]]; then
+  echo "That does not look like an email address. Cancelled."
+  exit 1
+fi
+for domain in ${EMPLOYER_DOMAINS:-}; do
+  if [[ "${ALERT_EMAIL,,}" == *"@${domain,,}" ]]; then
+    echo "STOP: $ALERT_EMAIL is a work address. Use a personal email for alerts."
+    exit 1
+  fi
+done
+export ALERT_EMAIL
 
 echo
 echo "Previewing changes (what-if)..."
