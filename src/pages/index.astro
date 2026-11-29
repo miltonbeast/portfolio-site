@@ -1,10 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { getProjects } from '../lib';
+
+const projects = await getProjects();
+const featured = projects.slice(0, 6);
 ---
-<Base title="Martyn East">
-  <main>
-    <h1>Martyn East</h1>
-    <p>A living CV is on its way: projects, case studies and live demos.</p>
-    <p><a href="https://github.com/miltonbeast">GitHub</a></p>
-  </main>
+<Base>
+  <section class="hero" aria-labelledby="intro">
+    <p class="eyebrow">{profile.location ? `${profile.name} · ${profile.location}` : profile.name}</p>
+    <h1 id="intro">{profile.headline}</h1>
+    <p class="lead">{profile.intro}</p>
+    <div class="actions">
+      <a class="button primary" href="/projects">See my projects</a>
+      <a class="button" href="/cv">Read my CV</a>
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section aria-labelledby="work">
+      <p class="eyebrow">Work</p>
+      <h2 id="work">Projects</h2>
+      <div class="grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+      {projects.length > featured.length && <p><a href="/projects">All {projects.length} projects</a></p>}
+    </section>
+  )}
+
+  {profile.about.length > 0 && (
+    <section aria-labelledby="about">
+      <p class="eyebrow">About</p>
+      <h2 id="about">How I work</h2>
+      <div class="prose">{profile.about.map((para) => <p>{para}</p>)}</div>
+    </section>
+  )}
+
+  {profile.skills.length > 0 && (
+    <section aria-labelledby="skills">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills">What I work with</h2>
+      <div class="skills">
+        {profile.skills.map((group) => (
+          <div>
+            <h3>{group.name}</h3>
+            <ul class="tags">{group.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {profile.experience.length > 0 && (
+    <section aria-labelledby="experience">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience">Where I have worked</h2>
+      <ol class="timeline">
+        {profile.experience.slice(0, 3).map((role) => (
+          <li>
+            <span class="when">{role.start} to {role.end ?? 'now'}</span>
+            <h3>{role.title}, {role.organisation}</h3>
+            <p class="muted">{role.summary}</p>
+          </li>
+        ))}
+      </ol>
+      <p><a href="/cv">Full CV</a></p>
+    </section>
+  )}
+
+  <section aria-labelledby="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="prose muted">Interested in something here, or want to talk about a role or a project? I'd be glad to hear from you.</p>
+    <Contact />
+  </section>
 </Base>

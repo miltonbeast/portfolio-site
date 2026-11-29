@@ -1,6 +1,6 @@
-# Deploys to Azure Static Web Apps. Inactive until Phase 2, when the
-# Static Web App exists and its deployment token is saved as the
-# repository secret AZURE_STATIC_WEB_APPS_API_TOKEN.
+# Deploys to Azure Static Web Apps on every merge to main.
+# Needs the repository secret AZURE_STATIC_WEB_APPS_API_TOKEN (from
+# infra/portfolio/deploy-portfolio.sh) and the variable DEPLOY_ENABLED=true.
 name: Deploy
 
 on:
@@ -10,6 +10,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
