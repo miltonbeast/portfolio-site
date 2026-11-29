@@ -26,12 +26,12 @@ The Bicep in `portfolio-site/infra/foundation` creates the budget, resource grou
 
 - [ ] Install the Azure CLI: https://learn.microsoft.com/cli/azure/install-azure-cli, then run `az bicep upgrade`.
 - [ ] `az login` with the personal account, then `az account set --subscription sub-personal-prod`.
-- [ ] Edit `infra/foundation/main.bicepparam` and replace `REPLACE_WITH_PERSONAL_EMAIL` with your personal email.
 - [ ] Run:
   ```bash
   cd portfolio-site/infra/foundation
   EMPLOYER_DOMAINS="yourworkdomain.com" ./deploy-foundation.sh
   ```
+  It asks for the personal email address that budget alerts go to.
 - [ ] Confirm the three resource groups show in the portal with their tags, and the budget `budget-subscription-monthly` shows under **Cost Management > Budgets**.
 - [ ] Optional but recommended: in **Cost Management > Cost alerts**, also turn on **anomaly alerts** for the subscription (portal only).
 

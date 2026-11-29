@@ -19,7 +19,6 @@ All of these cost nothing to run.
 
 - Azure CLI 2.53 or later (`az version`), which includes Bicep. Run `az bicep upgrade` once.
 - Signed in with your personal Microsoft account: `az login`, then `az account set --subscription "<your personal subscription>"`.
-- Your personal email set in `main.bicepparam`.
 
 ## Deploy
 
@@ -28,7 +27,7 @@ cd infra/foundation
 EMPLOYER_DOMAINS="yourworkdomain.com" ./deploy-foundation.sh
 ```
 
-The script shows who you are signed in as, refuses to run against an employer account, previews the changes, then asks before deploying.
+The script shows who you are signed in as, refuses to run against an employer account, asks for the personal email address that budget alerts go to, previews the changes, then asks before deploying. The email is never written to the repo.
 
 ## Notes
 
