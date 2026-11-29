@@ -26,7 +26,7 @@ Type `personal`, check the what-if preview (one Static Web App, one DNS zone, fo
 
 ## 3. Turn on deployments (you)
 
-With the token on your clipboard from step 2 (or from the portal: `swa-portfolio-prod` > Overview > Manage deployment token), go to GitHub [Settings > Secrets and variables > Actions](https://github.com/miltonbeast/portfolio-site/settings/secrets/actions):
+With the token on your clipboard from step 2 (or from the Azure portal at https://portal.azure.com: search for `swa-portfolio-prod`, then Overview > Manage deployment token), go to GitHub [Settings > Secrets and variables > Actions](https://github.com/miltonbeast/portfolio-site/settings/secrets/actions):
 
 1. **Secrets** tab > New repository secret: `AZURE_STATIC_WEB_APPS_API_TOKEN`, paste the token.
 2. **Variables** tab > New repository variable: `DEPLOY_ENABLED` = `true`.
