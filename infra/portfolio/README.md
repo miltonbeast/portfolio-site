@@ -6,7 +6,7 @@ Everything that serves martyneast.co.uk, in `rg-portfolio-prod`. Deploy after `i
 
 | Item | Name | Notes |
 | :-- | :-- | :-- |
-| Static Web App | `swa-portfolio-prod` | Free plan, West Europe. Serves the built site from a global edge network |
+| Static Web App | `swa-portfolio-prod` | Free plan, East US 2 (change with `SWA_LOCATION`). Visitors are served from a global edge network, so the region does not affect speed in the UK |
 | DNS zone | `martyneast.co.uk` | 123-reg's nameservers are switched to point here |
 | A record (alias) | `@` | Follows the Static Web App, so there is no IP address to maintain |
 | CNAME | `www` | Points at the Static Web App's default hostname, then redirects to the apex |
