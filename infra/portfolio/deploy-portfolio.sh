@@ -6,6 +6,7 @@
 # Usage:
 #   ./deploy-portfolio.sh
 #   EMPLOYER_DOMAINS="contoso.com" ./deploy-portfolio.sh
+#   SWA_LOCATION=centralus ./deploy-portfolio.sh   # if a region refuses new customers
 #
 # Run 1: creates the Static Web App and DNS zone and prints the four Azure
 #        nameservers to enter at 123-reg.
@@ -67,8 +68,13 @@ deploy() {
   APEX_VALIDATION_TOKEN=$(find_apex_token)
   if [[ "$mode" == "interactive" ]]; then
     say "Previewing changes (what-if)"
-    az deployment group what-if -g "$RG" --name "$DEPLOYMENT_NAME" \
-      --template-file main.bicep --parameters main.bicepparam
+    if ! az deployment group what-if -g "$RG" --name "$DEPLOYMENT_NAME" \
+      --template-file main.bicep --parameters main.bicepparam; then
+      echo
+      echo "If the error says the region is not accepting new customers, try another one:"
+      echo "  SWA_LOCATION=centralus ./deploy-portfolio.sh   (or westus2, eastasia, westeurope)"
+      exit 1
+    fi
     read -r -p "Deploy these changes? (y/N) " go
     [[ "${go,,}" == "y" ]] || { echo "Cancelled."; exit 0; }
   fi

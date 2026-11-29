@@ -30,7 +30,7 @@ Status: v1.0, adopted in Phase 1 (29 November 2026)
 | `region` | Only when a resource is deliberately pinned somewhere other than the default region | `weu` |
 | `instance` | Two digit counter, only when more than one of the same thing exists | `01` |
 
-Default region: **UK South (`uksouth`)**. Exception: Static Web Apps are only offered in a few regions, so they use **West Europe (`westeurope`)**. The resource group can still live in UK South.
+Default region: **UK South (`uksouth`)**. Exception: Static Web Apps are only offered in a few regions (`westeurope`, `eastus2`, `centralus`, `westus2`, `eastasia`). West Europe refused new subscriptions in November 2026, so they use **East US 2 (`eastus2`)**. Only the control plane lives there; content is served from a global edge network. The resource group can still live in UK South.
 
 ### 2.2 Resource type abbreviations
 

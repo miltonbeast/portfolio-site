@@ -14,7 +14,7 @@ targetScope = 'resourceGroup'
 @description('The site domain (apex).')
 param domainName string = 'martyneast.co.uk'
 
-@description('Static Web Apps are only offered in a few regions. West Europe is the closest to the UK.')
+@description('Where the Static Web App\'s control plane lives. Static content is served from a global edge network whatever the region. Static Web Apps are only offered in these regions, and some refuse new subscriptions at times.')
 @allowed([
   'westeurope'
   'westus2'
@@ -22,7 +22,7 @@ param domainName string = 'martyneast.co.uk'
   'eastus2'
   'eastasia'
 ])
-param staticSiteLocation string = 'westeurope'
+param staticSiteLocation string = 'eastus2'
 
 @description('Validation token Static Web Apps issues for the apex domain. Empty until the apex is first bound; deploy-portfolio.sh looks it up and passes it in on every run so it is never lost.')
 param apexValidationToken string = ''
