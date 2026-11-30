@@ -51,7 +51,7 @@ export const profile = {
   qualifications: [] as Qualification[],
   links: {
     github: 'https://github.com/miltonbeast',
-    linkedin: '', // e.g. 'https://www.linkedin.com/in/your-name'
+    linkedin: 'https://www.linkedin.com/in/martyn-east-5838972b/',
     email: '', // a public address only, e.g. hello@martyneast.co.uk once mail is set up
   },
 };
