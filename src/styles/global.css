@@ -103,9 +103,9 @@ section { padding: 3.5rem 0 0; }
   border-radius: var(--radius); background: var(--surface); position: relative;
 }
 .card:hover { border-color: var(--subtle); }
-.card h3 { margin: 0; }
-.card h3 a { color: var(--fg); text-decoration: none; }
-.card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.card :is(h2, h3) { margin: 0; font-size: 1.15rem; }
+.card :is(h2, h3) a { color: var(--fg); text-decoration: none; }
+.card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 .card .meta { margin-top: auto; padding-top: 0.5rem; }
 
@@ -117,6 +117,14 @@ section { padding: 3.5rem 0 0; }
 .status.live { color: var(--live); }
 .status.in-progress { color: var(--progress); }
 .status.planned, .status.archived { color: var(--planned); }
+.status.private { color: var(--accent); }
+.status.private::before { border-radius: 2px; }
+
+/* Private demos: the access button sits above the card's full size link */
+.card .access { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding-top: 0.35rem; position: relative; z-index: 1; font-size: 0.85rem; color: var(--subtle); margin-top: auto; }
+.card .meta ~ .access { margin-top: 0; }
+.card .access .button { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+.private-note { margin: 1rem 0 0; max-width: var(--measure); color: var(--muted); font-size: 0.95rem; }
 
 /* Skills and timeline */
 .skills { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }

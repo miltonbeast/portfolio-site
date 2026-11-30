@@ -87,7 +87,13 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+    // 'private' marks a demo shared by personal invite only. Its card and
+    // case study offer an "Ask me for access" button and never link to it.
+    access: z.enum(['public', 'private']).default('public'),
     diagram: diagram.optional(),
+  }).refine((data) => data.access !== 'private' || !data.links.demo, {
+    message: 'A private demo must not have links.demo: keep its address off the public site',
+    path: ['links', 'demo'],
   }),
 });
 

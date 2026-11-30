@@ -1,21 +1,28 @@
 ---
-import { statusLabel, type Project } from '../lib';
+import { badge, accessHref, type Project } from '../lib';
 
 interface Props {
   project: Project;
   headingLevel?: 'h2' | 'h3';
 }
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, status, stack } = project.data;
+const { title, summary, stack, access } = project.data;
+const { label, className } = badge(project);
 const Heading = headingLevel;
 ---
-<article class="card">
-  <span class={`status ${status}`}>{statusLabel[status]}</span>
+<article class={access === 'private' ? 'card private' : 'card'}>
+  <span class={`status ${className}`}>{label}</span>
   <Heading><a href={`/projects/${project.id}`}>{title}</a></Heading>
   <p>{summary}</p>
   {stack.length > 0 && (
     <ul class="tags meta" aria-label="Technologies">
       {stack.slice(0, 5).map((item) => <li>{item}</li>)}
     </ul>
+  )}
+  {access === 'private' && (
+    <p class="access">
+      <a class="button" href={accessHref(title)}>Ask me for access</a>
+      <span>Shared by personal invite</span>
+    </p>
   )}
 </article>
