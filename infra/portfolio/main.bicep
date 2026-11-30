@@ -5,6 +5,8 @@
 //   * apex alias A record to the Static Web App, www CNAME
 //   * TXT records: SPF and DMARC that say "this domain sends no email",
 //     plus the Static Web Apps apex validation token once there is one
+//   * MX records for incoming mail, handed to a free forwarding service
+//     (ImprovMX) that passes hello@ on to a private inbox
 //
 // Custom domains are bound by deploy-portfolio.sh after the nameservers
 // have switched, because Azure validates them over public DNS.
@@ -26,6 +28,12 @@ param staticSiteLocation string = 'eastus2'
 
 @description('Validation token Static Web Apps issues for the apex domain. Empty until the apex is first bound; deploy-portfolio.sh looks it up and passes it in on every run so it is never lost.')
 param apexValidationToken string = ''
+
+@description('Mail servers that receive email for the domain. ImprovMX forwards hello@ to a private inbox that is set in ImprovMX only, never in this repository. Use an empty list for no MX record.')
+param mailExchanges array = [
+  { exchange: 'mx1.improvmx.com', preference: 10 }
+  { exchange: 'mx2.improvmx.com', preference: 20 }
+]
 
 @description('Time to live for DNS records, in seconds.')
 param dnsTtl int = 3600
@@ -86,8 +94,20 @@ resource www 'Microsoft.Network/dnsZones/CNAME@2018-05-01' = {
   }
 }
 
-// The domain has no email. SPF and DMARC tell receivers to reject anything
-// claiming to come from it, which stops spoofing.
+// Incoming mail only: MX records point at the forwarding service.
+resource mx 'Microsoft.Network/dnsZones/MX@2018-05-01' = if (!empty(mailExchanges)) {
+  parent: zone
+  name: '@'
+  properties: {
+    TTL: dnsTtl
+    MXRecords: mailExchanges
+  }
+}
+
+// The domain receives mail through the forwarder but never sends any.
+// SPF and DMARC tell receivers to reject anything claiming to come from
+// it, which stops spoofing. Forwarded mail keeps its original sender, so
+// these records do not affect it.
 var spf = [
   'v=spf1 -all'
 ]

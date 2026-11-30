@@ -52,6 +52,6 @@ export const profile = {
   links: {
     github: 'https://github.com/miltonbeast',
     linkedin: 'https://www.linkedin.com/in/martyn-east-5838972b/',
-    email: '', // a public address only, e.g. hello@martyneast.co.uk once mail is set up
+    email: 'hello@martyneast.co.uk', // public alias only: ImprovMX forwards it to a private inbox
   },
 };
