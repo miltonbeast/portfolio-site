@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ExplodedDiagram from '../../components/ExplodedDiagram.astro';
 import { getProjects, statusLabel, formatMonth, type Project } from '../../lib';
 
 export async function getStaticPaths() {
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props as { project: Project };
-const { title, summary, status, started, updated, stack, links } = project.data;
+const { title, summary, status, started, updated, stack, links, diagram } = project.data;
 const { Content } = await render(project);
 ---
 <Base title={title} description={summary}>
@@ -26,6 +27,7 @@ const { Content } = await render(project);
     </div>
     {stack.length > 0 && <ul class="tags stack" aria-label="Technologies">{stack.map((item) => <li>{item}</li>)}</ul>}
   </header>
+  {diagram && <ExplodedDiagram diagram={diagram} id="how-it-works" />}
   <article class="case">
     <Content />
   </article>

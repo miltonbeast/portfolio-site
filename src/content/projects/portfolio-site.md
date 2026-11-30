@@ -8,6 +8,89 @@ links:
   repo: https://github.com/miltonbeast/portfolio-site
 featured: true
 order: 1
+diagram:
+  title: How this site works
+  intro: Three layers sit under every page you read here. The top one is what you see. Underneath it is the machinery that builds, ships and watches the site, and under that are the foundations that give it an address and keep it secure, tidy and cheap.
+  layers:
+    - id: experience
+      name: What you see
+      role: The surface
+      plain: Fast, simple pages at martyneast.co.uk, served from data centres close to wherever you are, over a secure connection.
+      technical: Prebuilt static HTML and CSS from Astro, served by Azure Static Web Apps on the Free plan from a global edge network, with managed TLS certificates and strict response headers.
+      items:
+        - id: site
+          label: martyneast.co.uk
+          detail: Astro pages built ahead of time, with no server code and only a little JavaScript for diagrams like this one.
+          col: 1
+          row: 1
+        - id: swa
+          label: Static Web Apps
+          detail: Azure Static Web Apps, Free plan. Global edge, custom domains for the apex and www, certificates renewed automatically.
+          col: 2
+          row: 1
+        - id: headers
+          label: Security headers
+          detail: HSTS, a content security policy that allows only the site's own scripts and styles, and X-Frame-Options DENY.
+          col: 3
+          row: 1
+    - id: delivery
+      name: How it gets there
+      role: The systems
+      plain: Every change goes through a review, gets built and checked automatically, and only then goes live. A robot checks every half hour that the site is still up and tells me if it isn't.
+      technical: Pull requests into a protected main branch, a CI build on every change, a deploy workflow on every merge, and a scheduled uptime check, all on GitHub Actions.
+      items:
+        - id: uptime
+          label: Uptime check
+          detail: A scheduled workflow every 30 minutes tests HTTPS, the www and HTTP redirects and certificate expiry, and opens an issue on failure.
+          col: 1
+          row: 1
+        - id: actions
+          label: GitHub Actions
+          detail: Builds and type checks every pull request; on merge to main, builds and uploads the site with a scoped deployment token.
+          col: 2
+          row: 1
+        - id: repo
+          label: Pull requests
+          detail: A ruleset on main requires a pull request and a passing build and blocks force pushes. Dependabot and secret scanning are on.
+          col: 3
+          row: 1
+    - id: foundations
+      name: What holds it up
+      role: The foundations
+      plain: The things nobody sees. The web address, the blueprints that rebuild everything from scratch, and the spending limits and rules that stop it costing money or getting messy.
+      technical: Azure DNS for the zone, Bicep for every resource, and subscription level governance through a tag policy and a monthly budget with alerts.
+      items:
+        - id: dns
+          label: Azure DNS
+          detail: The zone for martyneast.co.uk, delegated from 123-reg. Apex alias and www CNAME, plus SPF and DMARC records that reject spoofed email.
+          col: 1
+          row: 1
+        - id: bicep
+          label: Bicep templates
+          detail: Infrastructure as code for the Static Web App and DNS zone, applied by a script that shows a what-if preview first.
+          col: 2
+          row: 1
+        - id: governance
+          label: Budget and policy
+          detail: A £10 monthly budget alerting at 50%, 80% and 100%, and an Azure Policy that blocks resource groups without the standard tags.
+          col: 3
+          row: 1
+  links:
+    - from: dns
+      to: site
+      label: alias records point the address at the web app, so visitors reach the right place.
+    - from: bicep
+      to: swa
+      label: the web app and its custom domains are defined in code, not clicked together by hand.
+    - from: uptime
+      to: site
+      label: checks every 30 minutes that the address answers and the certificate is valid.
+    - from: actions
+      to: swa
+      label: every merge to main is built and uploaded automatically.
+    - from: repo
+      to: headers
+      label: headers live in the repository, so changing them takes a reviewed pull request.
 ---
 
 ## Overview
