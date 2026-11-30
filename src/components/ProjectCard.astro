@@ -6,7 +6,7 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
 }
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, stack, access } = project.data;
+const { title, summary, stack, access, links } = project.data;
 const { label, className } = badge(project);
 const Heading = headingLevel;
 ---
@@ -23,6 +23,11 @@ const Heading = headingLevel;
     <p class="access">
       <a class="button" href={accessHref(title)}>Ask me for access</a>
       <span>Shared by personal invite</span>
+    </p>
+  )}
+  {access === 'public' && links.demo && (
+    <p class="access">
+      <a class="button" href={links.demo}>Open the demo</a>
     </p>
   )}
 </article>
