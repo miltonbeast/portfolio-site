@@ -1,0 +1,46 @@
+/* The concept notice shown on every page of the Firebird demo. */
+.concept-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 10px 16px;
+  background: #FFFDEE;
+  color: #231F20;
+  font: 500 14px/1.4 'Barlow', system-ui, sans-serif;
+  text-align: center;
+  border-bottom: 3px solid #E94E25;
+}
+.concept-bar p { margin: 0; max-width: 820px; }
+.concept-bar a,
+.concept-bar a:hover {
+  color: #231F20;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.concept-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1001;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  background: #231F20;
+  color: #FFFDEE;
+  border: 2px solid #E94E25;
+  font: 500 15px/1.4 'Barlow', system-ui, sans-serif;
+}
+.concept-toast[hidden] { display: none; }
+.concept-noscript {
+  margin: 0;
+  padding: 40px 16px;
+  background: #231F20;
+  color: #FFFDEE;
+  font: 500 18px/1.5 'Barlow', system-ui, sans-serif;
+  text-align: center;
+}

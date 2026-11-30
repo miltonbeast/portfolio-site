@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Brewery Shop: Firebird Brewing Company</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Josefin+Sans:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#231F20}
+a{color:#E94E25}a:hover{color:#FFFDEE}
+.fb-btn:hover{filter:brightness(1.08)}
+.fb-nav a:hover{color:#E94E25 !important}
+.fb-card:hover{transform:translateY(-6px)}
+@media (max-width:900px){.fb-big{font-size:96px !important}}
+
+.fb-mnav{display:none;position:relative}
+.fb-mnav>summary{list-style:none}
+.fb-mnav>summary::-webkit-details-marker{display:none}
+.fb-mnav[open]>summary .fb-mnav-open{display:none}
+.fb-mnav:not([open])>summary .fb-mnav-close{display:none}
+.fb-mnav a:hover{background:#3a3436}
+@media (max-width:820px){
+.fb-nav{display:none !important}
+.fb-mnav{display:block}
+header>div{padding:10px 16px !important;gap:10px !important;flex-wrap:nowrap !important}
+header>div>a:first-child img{height:44px !important}
+.fb-basket{margin-left:auto;padding:0 14px !important}
+.fb-basket-txt{display:none}
+section,footer{padding-left:20px !important;padding-right:20px !important}
+[style*="padding: 120px 40px"],[style*="padding: 112px 40px"],[style*="padding: 96px 40px"],[style*="padding: 88px 40px"]{padding-top:64px !important;padding-bottom:64px !important}
+h1,.fb-big,.fb-name{font-size:68px !important;line-height:0.88 !important}
+h2[style*="font-size: 1"],h2[style*="font-size: 9"],h2[style*="font-size: 8"],h2[style*="font-size: 7"]{font-size:52px !important;line-height:0.92 !important}
+[style*="font-size: 360px"],[style*="font-size: 240px"],[style*="font-size: 200px"],[style*="font-size: 196px"],[style*="font-size: 176px"],[style*="font-size: 168px"],[style*="font-size: 152px"],[style*="font-size: 136px"]{font-size:72px !important;line-height:0.88 !important}
+span[style*="font-size: 120px"],span[style*="font-size: 112px"],span[style*="font-size: 104px"],div[style*="font-size: 120px"],div[style*="font-size: 112px"]{font-size:64px !important}
+span[style*="font-size: 96px"],span[style*="font-size: 88px"],span[style*="font-size: 80px"]{font-size:56px !important}
+[style*="minmax(340px"],[style*="minmax(320px"],[style*="minmax(300px"],[style*="minmax(290px"],[style*="minmax(280px"]{grid-template-columns:minmax(0,1fr) !important}
+[style*="minmax(260px"],[style*="minmax(240px"],[style*="minmax(220px"],[style*="minmax(200px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+[style*="grid-template-columns: 2fr 1fr 1fr"]{grid-template-columns:1fr 1fr !important;height:auto !important}
+[style*="grid-template-columns: 2fr 1fr 1fr"]>*:first-child{grid-column:1 / -1;min-height:220px}
+[style*="grid-template-columns: 2fr 1fr 1fr"]>*{min-height:180px}
+[style*="grid-column: span 2"]{grid-column:1 / -1 !important}
+[style*="min-height: 780px"],[style*="min-height: 720px"],[style*="min-height: 640px"],[style*="min-height: 560px"],[style*="min-height: 520px"]{min-height:360px !important}
+[style*="height: 780px"]:not([style*="min-height"]),[style*="height: 760px"]:not([style*="min-height"]){height:560px !important}
+[style*="box-shadow: 14px 14px 0"]{box-shadow:8px 8px 0 #231F20 !important}
+[style*="flex: 1 1"],[style*="flex: 999 1"]{min-width:0}
+[style*="margin: 0 -40px"]{margin-left:-20px !important;margin-right:-20px !important}
+[style*="padding: 40px;"]{padding:24px !important}
+img[style*="height: 210px"],img[style*="height: 170px"]{height:120px !important}
+img[style*="height: 560px"],img[style*="height: 520px"],img[style*="height: 450px"]{height:340px !important}
+}
+@media (max-width:820px) and (max-width:480px){
+[style*="padding: 32px"]{padding:22px !important}
+}
+</style>
+</helmet>
+<div style="font-family: 'Barlow', sans-serif; color: #FFFDEE; background: #231F20; width: 100%; overflow-x: clip">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(35,31,32,0.96); border-bottom: 1px solid #3a3436">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" aria-label="Firebird Brewing Company home" style="display: flex"><img src="/_blob/1500aa5c8ee0b7b4e4e503846b0aabd9" alt="Firebird Brewing Company" style="height: 56px; width: auto; display: block"></a>
+<nav class="fb-nav" aria-label="Main" style="display: flex; align-items: center; gap: 28px; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em; line-height: 1; flex-wrap: wrap">
+<a href="Bar.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">BAR</a>
+<a href="Events.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">TOURS &amp; EVENTS</a>
+<a href="Shop.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">BUY ONLINE</a>
+<a href="BreweryShop.dc.html" aria-current="page" style="color: #E94E25; text-decoration: none; padding: 14px 0">BREWERY SHOP</a>
+<a href="PartyBeer.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">PARTY BEER</a>
+<a href="About.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">ABOUT US</a>
+</nav>
+<a href="Shop.dc.html" class="fb-btn fb-basket" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.16em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span class="fb-basket-txt">BASKET </span>0</a><details class="fb-mnav"><summary aria-label="Menu" style="width: 48px; height: 44px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFDEE; color: #FFFDEE; cursor: pointer"><svg class="fb-mnav-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="fb-mnav-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></summary><nav aria-label="Main" style="position: absolute; right: 0; top: 54px; width: min(320px, calc(100vw - 32px)); background: #231F20; border: 1px solid #3a3436; box-shadow: 0 18px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.2em; z-index: 30"><a href="Bar.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">BAR</a><a href="Events.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">TOURS &amp; EVENTS</a><a href="Shop.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">BUY ONLINE</a><a href="BreweryShop.dc.html" aria-current="page" style="display: block; padding: 16px 22px; color: #E94E25; text-decoration: none; border-top: 1px solid #3a3436">BREWERY SHOP</a><a href="PartyBeer.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">PARTY BEER</a><a href="About.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">ABOUT US</a></nav></details>
+</div>
+</header>
+
+<section aria-label="The brewery shop" style="padding: 56px 40px 0">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; min-height: 640px">
+<div style="flex: 1 1 560px; background: #FFFDEE; color: #231F20; padding: 80px 56px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #9F3814">ON SITE AT THE OLD BRICKWORKS</p>
+<h1 class="fb-big" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 152px; line-height: 0.82">The brewery shop</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.6; max-width: 560px">Every Firebird beer, straight from the brewery next door, alongside the best of what Sussex makes: local gin, cider, wine and cheese. Pop in for a case, leave with a picnic.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#shelves" class="fb-btn" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #231F20; color: #FFFDEE; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">WHAT'S ON THE SHELVES</a>
+<a href="#visit" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 2px solid #231F20; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">OPENING HOURS</a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-height: 520px; background: #3a3436; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+<img src="/_blob/c59f480e68fec8ad5af50fe57d1908c5" alt="The Firebird Bar and Shop at night, with the sign lit and the shop door open" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block">
+<div style="position: absolute; left: 32px; bottom: 32px; background: #E94E25; color: #231F20; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.22em">OPEN TODAY</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: 1">{{todayHours}}</span></div>
+</div>
+</div>
+</section>
+
+<section id="shelves" aria-label="What's on the shelves" style="padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 112px; line-height: 0.86">On the shelves</h2>
+<p style="margin: 0; font-size: 18px; color: #d8d3c4; max-width: 440px">Our own beer first, then the producers we love from around Sussex.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article class="fb-card" style="grid-column: span 2; background: #E94E25; color: #231F20; display: flex; flex-wrap: wrap; transition: transform 0.25s; min-height: 400px">
+<div style="flex: 1 1 320px; padding: 40px; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em">BREWED NEXT DOOR</span>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 72px; line-height: 0.9">Firebird beer</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55">Cans and bottles of the whole current range, fresh draught to take away in 1 and 2 litres, and mixed cases to build your own.</p>
+</div>
+<div style="flex: 1 1 260px; display: flex; align-items: flex-end; justify-content: center; gap: 0; padding: 32px 24px 0; overflow: hidden">
+<img src="/_blob/5108706af954084cc417df84e8257265" alt="Parody can" style="height: 260px; width: auto; display: block; margin-right: -24px">
+<img src="/_blob/3a145c1ec9e84b2a7f6e52b64e89349c" alt="Heritage bottle" style="height: 320px; width: auto; display: block; position: relative">
+<img src="/_blob/360e7e1bcb38e61c91d297cffbd5e767" alt="Work Ethic can" style="height: 260px; width: auto; display: block; margin-left: -24px">
+</div>
+</article>
+<article class="fb-card" style="background: #FFFDEE; color: #231F20; display: flex; flex-direction: column; transition: transform 0.25s">
+<div style="flex: 1; min-height: 240px; background: #E7E2CF; position: relative; overflow: hidden"><img src="/_blob/acc0eeaeca22c0435134cafc47b16519" alt="Cabin Pressure Rhubarb Gin, Sussex Dry Gin and Golden Rum" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 48px; line-height: 0.9">Gin</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Small batch gin and rum from Cabin Pressure Spirits in Horsham, including Rhubarb Gin, Sussex Dry Gin and Golden Rum.</p></div>
+</article>
+<article class="fb-card" style="background: #2CBC9E; color: #231F20; display: flex; flex-direction: column; transition: transform 0.25s">
+<div style="flex: 1; min-height: 240px; background: #26a88d; position: relative; overflow: hidden"><img src="/_blob/086e9fd64616ddbd44b2978c1bde1851" alt="Silly Moo cider poured from the tap" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 48px; line-height: 0.9">Cider</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Cider from our neighbours at Silly Moo.</p></div>
+</article>
+<article class="fb-card" style="background: #5D2D73; color: #FFFDEE; display: flex; flex-direction: column; transition: transform 0.25s">
+<div style="flex: 1; min-height: 240px; background: #4b245d; position: relative; overflow: hidden"><img src="/_blob/a23eff91f88026ca55b38dc489ef1771" alt="Sugrue South Downs sparkling wines" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 48px; line-height: 0.9">Wine</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">English sparkling wine from Sugrue South Downs.</p></div>
+</article>
+<article class="fb-card" style="background: #FBA91A; color: #231F20; display: flex; flex-direction: column; transition: transform 0.25s">
+<div style="flex: 1; min-height: 240px; background: #e89a12; position: relative; overflow: hidden"><img src="/_blob/3b52ff7ee02eb66f4afeeb063c9ed8d3" alt="Sussex Charmer cheese" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 48px; line-height: 0.9">Cheese</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Sussex Charmer, a unique mature cheese that goes brilliantly with a bitter.</p></div>
+</article>
+</div>
+<article style="background: #1b1819; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; line-height: 0.95">Gifts, glasses and the rest</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #d8d3c4">Firebird hoodies, T-shirts and beanies, branded pint glasses, gift cards and brewery tour vouchers. Easy presents for anyone who likes a beer.</p>
+</div>
+<a href="Shop.dc.html" class="fb-btn" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">SEE THEM ONLINE</a>
+</article>
+</div>
+</section>
+
+<section aria-label="Local producers" style="background: #FFFDEE; color: #231F20; padding: 112px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #9F3814">MADE NEARBY</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 96px; line-height: 0.88">Our Sussex neighbours</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="border: 2px solid #231F20; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="height: 160px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 16px"><img src="/_blob/881b13711a1f9563afa73cc617deb9d4" alt="Cabin Pressure Spirits logo" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1">Cabin Pressure Spirits</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a443c">Small batch gin and rum, crafted in Horsham, West Sussex.</p></div>
+<div style="border: 2px solid #231F20; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="height: 160px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 16px"><img src="/_blob/8aa06ce43002f44bf9b77fc51f3b066d" alt="Silly Moo logo" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1">Silly Moo</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a443c">Cider made by our neighbours. [WHERE THEY ARE BASED]</p></div>
+<div style="border: 2px solid #231F20; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="height: 160px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 16px"><img src="/_blob/f223d3f12c76b5920f11870c31b8c37d" alt="Sussex Charmer logo" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1">Sussex Charmer</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a443c">A unique mature cheese from Bookham and Harrison.</p></div>
+<div style="border: 2px solid #231F20; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="height: 160px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 16px"><img src="/_blob/e992db552164e770b0c96b47a7595f7e" alt="Surrey Hills Coffee logo" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div><h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1">Surrey Hills Coffee</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a443c">The coffee behind our double cold brewed Coffee Porter.</p></div>
+</div>
+</div>
+</section>
+
+<section id="visit" aria-label="Visit the shop" style="padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 24px; justify-content: center; padding-right: 40px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 112px; line-height: 0.86">Come and browse</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #d8d3c4">The shop is at the Old Brickworks, alongside the brewery and the bar. Park on site, pick up your beer, and stay for a pint upstairs if you've got time.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">The Old Brickworks, Lynwick Street, Rudgwick, West Sussex RH12 3UW<br><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em">///HAGGIS.GALLOPING.SHEPHERDESS</span></p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" class="fb-btn" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">GET DIRECTIONS</a>
+<a href="Shop.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 2px solid #FFFDEE; color: #FFFDEE; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">CAN'T MAKE IT? BUY ONLINE</a>
+</div>
+</div>
+<div style="flex: 1 1 340px; background: #FFFDEE; color: #231F20; padding: 40px; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0 0 16px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; line-height: 1">Shop hours</h3>
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="7">
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; font-size: 18px; background: {{h.bg}}; font-weight: {{h.weight}}; border-top: 1px solid #e3ddc8"><span>{{h.d}}</span><span>{{h.t}}</span></div>
+</sc-for>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #5b554c">[CONFIRM IF SHOP HOURS DIFFER FROM THE BAR]</p>
+</div>
+</div>
+</section>
+
+<footer style="background: #231F20; padding: 72px 40px 32px; color: #d8d3c4; border-top: 1px solid #3a3436">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<img src="/_blob/1500aa5c8ee0b7b4e4e503846b0aabd9" alt="Firebird Brewing Company" style="height: 96px; width: auto; display: block">
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">FIND US</span><span>The Old Brickworks, Lynwick Street<br>Rudgwick, West Sussex RH12 3UW</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">SAY HELLO</span><a href="tel:01403823180" style="color: #FFFDEE">01403 823180</a><a href="mailto:hello@firebird.beer" style="color: #FFFDEE">hello@firebird.beer</a><span>@FirebirdBrewing</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">EXPLORE</span><a href="Bar.dc.html" style="color: #FFFDEE">Bar</a><a href="Events.dc.html" style="color: #FFFDEE">Tours and events</a><a href="Shop.dc.html" style="color: #FFFDEE">Buy online</a><a href="BreweryShop.dc.html" style="color: #FFFDEE">Brewery shop</a><a href="PartyBeer.dc.html" style="color: #FFFDEE">Party beer</a><a href="About.dc.html" style="color: #FFFDEE">About us</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #3a3436; padding-top: 24px; font-size: 14px; color: #a9a294"><span>© 2026 Firebird Brewing Company. Over 18s only for alcohol sales.</span><span style="display: flex; gap: 8px 24px; flex-wrap: wrap"><a href="#" style="color: #a9a294">Privacy policy</a><a href="#" style="color: #a9a294">Refund policy</a><a href="#" style="color: #a9a294">Shipping policy</a><a href="#" style="color: #a9a294">Terms of service</a></span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [['Monday', '9am to 5pm'], ['Tuesday', '9am to 5pm'], ['Wednesday', '9am to 5pm'], ['Thursday', '9am to 9pm'], ['Friday', '9am to 10pm'], ['Saturday', '11am to 10pm'], ['Sunday', '11am to 5pm']];
+    const today = (new Date().getDay() + 6) % 7;
+    const hours = days.map(([d, t], i) => ({ d: i === today ? d + ' (today)' : d, t, bg: i === today ? '#E94E25' : 'transparent', weight: i === today ? 600 : 400 }));
+    return { hours, todayHours: days[today][1] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Firebird Brewing Company: Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Josefin+Sans:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#231F20}
+a{color:#E94E25}a:hover{color:#FFFDEE}
+@keyframes fbTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fb-track{animation:fbTicker 38s linear infinite}
+.fb-slow{animation:fbTicker 70s linear infinite}
+.fb-row::-webkit-scrollbar{height:6px}
+.fb-row::-webkit-scrollbar-thumb{background:#4a4446;border-radius:3px}
+.fb-btn:hover{filter:brightness(1.08)}
+.fb-card:hover{transform:translateY(-6px)}
+.fb-pill:hover{border-color:#FFFDEE}
+.fb-nav a:hover{color:#E94E25 !important}
+@media (max-width:900px){.fb-hide-sm{display:none !important}.fb-name{font-size:84px !important}}
+@media (prefers-reduced-motion:reduce){.fb-track,.fb-slow{animation:none}}
+
+.fb-mnav{display:none;position:relative}
+.fb-mnav>summary{list-style:none}
+.fb-mnav>summary::-webkit-details-marker{display:none}
+.fb-mnav[open]>summary .fb-mnav-open{display:none}
+.fb-mnav:not([open])>summary .fb-mnav-close{display:none}
+.fb-mnav a:hover{background:#3a3436}
+@media (max-width:820px){
+.fb-nav{display:none !important}
+.fb-mnav{display:block}
+header>div{padding:10px 16px !important;gap:10px !important;flex-wrap:nowrap !important}
+header>div>a:first-child img{height:44px !important}
+.fb-basket{margin-left:auto;padding:0 14px !important}
+.fb-basket-txt{display:none}
+section,footer{padding-left:20px !important;padding-right:20px !important}
+[style*="padding: 120px 40px"],[style*="padding: 112px 40px"],[style*="padding: 96px 40px"],[style*="padding: 88px 40px"]{padding-top:64px !important;padding-bottom:64px !important}
+h1,.fb-big,.fb-name{font-size:68px !important;line-height:0.88 !important}
+h2[style*="font-size: 1"],h2[style*="font-size: 9"],h2[style*="font-size: 8"],h2[style*="font-size: 7"]{font-size:52px !important;line-height:0.92 !important}
+[style*="font-size: 360px"],[style*="font-size: 240px"],[style*="font-size: 200px"],[style*="font-size: 196px"],[style*="font-size: 176px"],[style*="font-size: 168px"],[style*="font-size: 152px"],[style*="font-size: 136px"]{font-size:72px !important;line-height:0.88 !important}
+span[style*="font-size: 120px"],span[style*="font-size: 112px"],span[style*="font-size: 104px"],div[style*="font-size: 120px"],div[style*="font-size: 112px"]{font-size:64px !important}
+span[style*="font-size: 96px"],span[style*="font-size: 88px"],span[style*="font-size: 80px"]{font-size:56px !important}
+[style*="minmax(340px"],[style*="minmax(320px"],[style*="minmax(300px"],[style*="minmax(290px"],[style*="minmax(280px"]{grid-template-columns:minmax(0,1fr) !important}
+[style*="minmax(260px"],[style*="minmax(240px"],[style*="minmax(220px"],[style*="minmax(200px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+[style*="grid-template-columns: 2fr 1fr 1fr"]{grid-template-columns:1fr 1fr !important;height:auto !important}
+[style*="grid-template-columns: 2fr 1fr 1fr"]>*:first-child{grid-column:1 / -1;min-height:220px}
+[style*="grid-template-columns: 2fr 1fr 1fr"]>*{min-height:180px}
+[style*="grid-column: span 2"]{grid-column:1 / -1 !important}
+[style*="min-height: 780px"],[style*="min-height: 720px"],[style*="min-height: 640px"],[style*="min-height: 560px"],[style*="min-height: 520px"]{min-height:360px !important}
+[style*="height: 780px"]:not([style*="min-height"]),[style*="height: 760px"]:not([style*="min-height"]){height:560px !important}
+[style*="box-shadow: 14px 14px 0"]{box-shadow:8px 8px 0 #231F20 !important}
+[style*="flex: 1 1"],[style*="flex: 999 1"]{min-width:0}
+[style*="margin: 0 -40px"]{margin-left:-20px !important;margin-right:-20px !important}
+[style*="padding: 40px;"]{padding:24px !important}
+img[style*="height: 210px"],img[style*="height: 170px"]{height:120px !important}
+img[style*="height: 560px"],img[style*="height: 520px"],img[style*="height: 450px"]{height:340px !important}
+.fb-hero{height:auto !important;min-height:600px}
+.fb-hero-c{position:relative !important;padding:220px 20px 40px !important}
+.fb-hero h1{font-size:60px !important;line-height:0.9 !important}
+.fb-hero-c p[aria-live]{text-align:left !important}
+.fb-hero-c [style*="align-items: flex-end"]{align-items:flex-start !important}
+}
+@media (max-width:820px) and (max-width:480px){
+[style*="padding: 32px"]{padding:22px !important}
+[style*="margin: -32px -32px 4px"]{margin:-22px -22px 4px !important}
+}
+</style>
+</helmet>
+<div style="position: relative; font-family: 'Barlow', sans-serif; color: #FFFDEE; background: #231F20; width: 100%; min-height: 100vh; overflow-x: clip">
+
+<sc-if value="{{showAge}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="fb-age-title" style="position: absolute; top: 0; left: 0; right: 0; height: 920px; z-index: 60; background: rgba(35,31,32,0.86); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div style="background: #FFFDEE; color: #231F20; width: 100%; max-width: 520px; padding: 48px 40px 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; box-shadow: 12px 12px 0 #E94E25">
+<img src="/_blob/1500aa5c8ee0b7b4e4e503846b0aabd9" alt="Firebird Brewing Company" style="height: 72px; width: auto; display: block">
+<h2 id="fb-age-title" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 0.9">Are you 18 or over?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4a443c">You need to be of legal drinking age to visit our site.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%">
+<button type="button" class="fb-btn" onClick="{{enterAge}}" style="min-height: 56px; border: 0; background: #E94E25; color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; cursor: pointer">YES, ENTER</button>
+<a href="https://www.drinkaware.co.uk" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border: 2px solid #231F20; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">NO, LEAVE</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="background: #E94E25; color: #231F20; height: 40px; overflow: hidden; display: flex; align-items: center" aria-label="Today at Firebird">
+<div class="fb-track" style="display: flex; white-space: nowrap; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">
+<span style="padding-right: 48px">{{todayLine}}</span><span style="padding-right: 48px">STREET FOOD FRIDAY AND SATURDAY NIGHTS</span><span style="padding-right: 48px">QUIZ NIGHT THURSDAY 29 OCTOBER</span><span style="padding-right: 48px">BREWERY TOURS FROM 14 NOVEMBER</span><span style="padding-right: 48px">NEW BEER FRIDAY. CANS IN THE SHOP NOW</span>
+<span style="padding-right: 48px">{{todayLine}}</span><span style="padding-right: 48px">STREET FOOD FRIDAY AND SATURDAY NIGHTS</span><span style="padding-right: 48px">QUIZ NIGHT THURSDAY 29 OCTOBER</span><span style="padding-right: 48px">BREWERY TOURS FROM 14 NOVEMBER</span><span style="padding-right: 48px">NEW BEER FRIDAY. CANS IN THE SHOP NOW</span>
+</div>
+</div>
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(35,31,32,0.94); border-bottom: 1px solid #3a3436">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" aria-label="Firebird Brewing Company home" style="display: flex"><img src="/_blob/1500aa5c8ee0b7b4e4e503846b0aabd9" alt="Firebird Brewing Company" style="height: 56px; width: auto; display: block"></a>
+<nav class="fb-nav" aria-label="Main" style="display: flex; align-items: center; gap: 28px; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em; line-height: 1; flex-wrap: wrap">
+<a href="Bar.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">BAR</a>
+<a href="Events.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">TOURS &amp; EVENTS</a>
+<a href="Shop.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">BUY ONLINE</a>
+<a href="BreweryShop.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">BREWERY SHOP</a>
+<a href="PartyBeer.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">PARTY BEER</a>
+<a href="About.dc.html" style="color: #FFFDEE; text-decoration: none; padding: 14px 0">ABOUT US</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<span class="fb-hide-sm" style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d8d3c4"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ABD243"></span>{{openNow}}</span>
+<a href="Shop.dc.html" class="fb-btn fb-basket" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.16em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span class="fb-basket-txt">BASKET </span>0</a><details class="fb-mnav"><summary aria-label="Menu" style="width: 48px; height: 44px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFDEE; color: #FFFDEE; cursor: pointer"><svg class="fb-mnav-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="fb-mnav-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></summary><nav aria-label="Main" style="position: absolute; right: 0; top: 54px; width: min(320px, calc(100vw - 32px)); background: #231F20; border: 1px solid #3a3436; box-shadow: 0 18px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.2em; z-index: 30"><a href="Bar.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">BAR</a><a href="Events.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">TOURS &amp; EVENTS</a><a href="Shop.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">BUY ONLINE</a><a href="BreweryShop.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">BREWERY SHOP</a><a href="PartyBeer.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">PARTY BEER</a><a href="About.dc.html" style="display: block; padding: 16px 22px; color: #FFFDEE; text-decoration: none; border-top: 1px solid #3a3436">ABOUT US</a></nav></details>
+</div>
+</div>
+</header>
+
+<section class="fb-hero" id="top" aria-label="The brewery and bar" aria-roledescription="carousel" style="position: relative; height: 760px; overflow: hidden; background: #1b1819">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<div aria-hidden="{{s.hidden}}" style="position: absolute; inset: 0; opacity: {{s.op}}; transition: opacity 1.2s; overflow: hidden">
+<img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}; display: block; transform: scale({{s.zoom}}); transition: transform 7s ease-out">
+</div>
+</sc-for>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35,31,32,0.55) 0%, rgba(35,31,32,0.15) 30%, rgba(35,31,32,0.35) 55%, rgba(35,31,32,0.92) 100%)" aria-hidden="true"></div>
+<div class="fb-hero-c" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 40px 56px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 640px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #E94E25">{{slide.eyebrow}}</p>
+<h1 class="fb-name" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 168px; line-height: 0.84; color: #FFFDEE; text-shadow: 0 4px 32px rgba(0,0,0,0.45)">Brewed in Rudgwick.<br>Poured at the Brickworks.</h1>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="Bar.dc.html" class="fb-btn" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">PLAN YOUR VISIT</a>
+<a href="#featured" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 2px solid #FFFDEE; color: #FFFDEE; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">SHOP THE BEER</a>
+</div>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; align-items: flex-end">
+<p aria-live="polite" style="margin: 0; font-size: 17px; line-height: 1.5; color: #FFFDEE; text-align: right; max-width: 320px; text-shadow: 0 2px 12px rgba(0,0,0,0.6)">{{slide.caption}}</p>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" onClick="{{prevSlide}}" aria-label="Previous photo" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #FFFDEE; background: transparent; color: #FFFDEE; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<sc-for list="{{slides}}" as="d" hint-placeholder-count="4">
+<button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-pressed="{{d.pressed}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="width: {{d.w}}; height: 4px; background: {{d.dot}}; transition: width 0.4s"></span></button>
+</sc-for>
+<button type="button" onClick="{{nextSlide}}" aria-label="Next photo" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFDEE; color: #231F20; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="featured" aria-label="Featured beer" style="position: relative; overflow: hidden; background: {{hero.g}}; color: {{hero.ink}}; padding: 0 40px; transition: background 0.5s">
+<div style="position: absolute; inset: 0; background: {{hero.g2}}; clip-path: polygon(58% 0, 100% 0, 100% 100%, 30% 100%); transition: background 0.5s" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; min-height: 780px">
+<div style="flex: 999 1 560px; position: relative; padding: 72px 48px 120px 0; display: flex; flex-direction: column; justify-content: center">
+<div style="position: absolute; left: -24px; bottom: -70px; font-family: 'Bebas Neue', sans-serif; font-size: 360px; line-height: 1; opacity: 0.09; white-space: nowrap; pointer-events: none" aria-hidden="true">{{hero.no}}</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 24px; max-width: 760px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em">PICK A BEER, ANY BEER</p>
+<h2 class="fb-name" style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 176px; line-height: 0.84; letter-spacing: -0.01em; min-height: 296px; display: flex; align-items: flex-end">{{hero.name}}</h2>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="background: {{hero.lead}}; color: {{hero.leadInk}}; padding: 10px 16px 8px; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.3em">{{hero.desc}}</span>
+<span style="display: flex; align-items: center; gap: 14px; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em"><span>{{hero.claim}}</span><span style="width: 1px; height: 22px; background: currentColor; opacity: 0.5"></span><span style="font-size: 15px">{{hero.style}}</span><span style="width: 1px; height: 22px; background: currentColor; opacity: 0.5"></span><span>{{hero.abv}}</span></span>
+</div>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 520px; font-weight: 500">{{hero.note}}</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<a href="Beer.dc.html" class="fb-btn" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #231F20; color: #FFFDEE; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; gap: 10px"><span>SHOP</span><span>{{hero.upper}}</span><span aria-hidden="true">·</span><span>{{hero.price}}</span></a>
+<a href="#range" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 2px solid currentColor; color: {{hero.ink}}; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">SEE ALL 11 BEERS</a>
+</div>
+<p style="margin: 0; font-size: 15px; opacity: 0.8">{{hero.pack}}</p>
+</div>
+</div>
+<div style="flex: 1 1 420px; background: #231F20; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 32px 120px; overflow: hidden">
+<div style="position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 2px solid {{hero.lead}}; opacity: 0.55; transition: border-color 0.5s" aria-hidden="true"></div>
+<div style="position: absolute; width: 380px; height: 380px; border-radius: 50%; background: {{hero.lead}}; opacity: 0.14; transition: background 0.5s" aria-hidden="true"></div>
+<img src="{{hero.img}}" alt="{{hero.name}} can" style="position: relative; height: 560px; width: auto; display: block">
+<div style="position: absolute; top: 40px; right: 40px; text-align: right; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #a9a294">{{hero.count}}</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 36px; padding: 0 40px; pointer-events: none" role="group" aria-label="Choose a featured beer">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; pointer-events: auto">
+<sc-for list="{{beers}}" as="b" hint-placeholder-count="7">
+<button type="button" class="fb-pill" onClick="{{b.pick}}" aria-pressed="{{b.pressed}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 12px; border-radius: 999px; border: 2px solid {{b.ring}}; background: #231F20; color: #FFFDEE; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{b.lead}}; border: 2px solid {{b.g}}"></span>{{b.upper}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Visit the bar" style="background: #FFFDEE; color: #231F20; padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #9F3814">NESTING IN SUSSEX</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Come and see us at the bar</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; max-width: 600px">Up the stairs at the Old Brickworks, our mezzanine bar pours up to eight Firebird beers on cask and keg, plus a full bar. Friday and Saturday nights bring street food and extra tables down on the brewery floor.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
+<div style="background: #231F20; color: #FFFDEE; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 200px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9; color: #E94E25">8</span>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">BEERS ON CASK AND KEG</span>
+</div>
+<div style="background: #E94E25; color: #231F20; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 200px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9">FRI + SAT</span>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">STREET FOOD AND LIVE MUSIC</span>
+</div>
+<div style="background: #9F3814; color: #FFFDEE; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 200px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9">SHOP</span>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">CANS, BOTTLES, PARTY BEER AND LOCAL WINE</span>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 360px; background: #231F20; color: #FFFDEE; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px">Opening hours</h3>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.22em; color: #ABD243">{{openNow}}</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="7">
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; font-size: 17px; border-top: 1px solid #3a3436; background: {{h.bg}}; color: {{h.fg}}; font-weight: {{h.weight}}"><span>{{h.d}}</span><span>{{h.t}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; color: #d8d3c4">
+<span>The Old Brickworks, Lynwick Street, Rudgwick, West Sussex RH12 3UW</span>
+<span>What3Words ///haggis.galloping.shepherdess</span>
+</div>
+<a href="Bar.dc.html" class="fb-btn" style="display: inline-flex; justify-content: center; align-items: center; min-height: 52px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em">PLAN YOUR VISIT</a>
+</div>
+</div>
+</section>
+
+<section id="range" aria-label="The range" style="background: #231F20; padding: 120px 0 100px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #E94E25">BREWING NOW</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Eleven beers.<br>One bird.</h2>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap" role="group" aria-label="Filter beers by style">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="fb-row" style="display: flex; gap: 8px; overflow-x: auto; padding: 64px 40px 24px; scroll-snap-type: x mandatory">
+<sc-for list="{{range}}" as="r" hint-placeholder-count="9">
+<a href="Beer.dc.html" class="fb-card" style="flex: 0 0 220px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; color: #FFFDEE; transition: transform 0.25s">
+<sc-if value="{{r.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{r.img}}" alt="{{r.name}}" style="height: 340px; width: auto; display: block"></sc-if>
+<sc-if value="{{r.hasClip}}" hint-placeholder-val="{{ false }}"><div style="height: 340px; width: 210px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px"><img src="{{r.clip}}" alt="{{r.name}} pump clip" style="width: 195px; height: 312px; object-fit: cover; display: block"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.2em; color: #E94E25">DRAUGHT ONLY</span></div></sc-if>
+<span style="width: 40px; height: 4px; background: {{r.lead}}"></span>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1">{{r.name}}</span>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.18em; color: #a9a294">{{r.style}}</span>
+<span style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 210px">
+<sc-for list="{{r.chips}}" as="c" hint-placeholder-count="3"><span style="border: 1px solid #4a4446; color: #d8d3c4; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.14em; padding: 5px 7px 3px">{{c.t}}</span></sc-for>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="archive" aria-label="Not currently brewing" style="background: #1b1819; padding: 72px 0 64px; border-top: 1px solid #3a3436">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #a9a294">NOT CURRENTLY BREWING</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 72px; line-height: 0.9">From the archive</h2>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #a9a294; max-width: 420px">Beers we've brewed before and are resting for now. Not available to buy at the moment.</p>
+</div>
+<div class="fb-row" style="display: flex; gap: 8px; overflow-x: auto; padding: 40px 40px 16px">
+<sc-for list="{{archive}}" as="a" hint-placeholder-count="8">
+<div style="flex: 0 0 150px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0.72">
+<img src="{{a.img}}" alt="{{a.name}}" style="height: 220px; width: auto; display: block; filter: saturate(0.55)">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; line-height: 1; color: #FFFDEE">{{a.name}}</span>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.16em; color: #a9a294; text-align: center">{{a.style}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="background: #E94E25; color: #231F20; overflow: hidden; padding: 18px 0; border-top: 1px solid #231F20; border-bottom: 1px solid #231F20" aria-hidden="true">
+<div class="fb-slow" style="display: flex; white-space: nowrap; font-family: 'Bebas Neue', sans-serif; font-size: 112px; line-height: 1">
+<span style="padding-right: 64px">NESTING IN SUSSEX</span><span style="padding-right: 64px; -webkit-text-stroke: 2px #231F20; color: transparent">BURNING SINCE 2013</span><span style="padding-right: 64px">NESTING IN SUSSEX</span><span style="padding-right: 64px; -webkit-text-stroke: 2px #231F20; color: transparent">BURNING SINCE 2013</span>
+</div>
+</div>
+
+<section id="whatson" aria-label="What's on" style="background: #FFFDEE; color: #231F20; padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">What's on</h2>
+<a href="Events.dc.html" style="color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em">SEE ALL TOURS AND EVENTS</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px">
+<article class="fb-card" style="background: #231F20; color: #FFFDEE; display: flex; flex-direction: column; min-height: 440px; transition: transform 0.25s">
+<div style="padding: 28px; display: flex; justify-content: space-between; align-items: flex-start"><div style="display: flex; flex-direction: column; line-height: 0.9"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #E94E25">THU</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 88px">29</span><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">OCTOBER</span></div><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; border: 1px solid #FFFDEE; padding: 8px 10px 6px">£5</span></div>
+<div style="aspect-ratio: 4 / 3; overflow: hidden; position: relative; margin-bottom: 24px"><img src="/_blob/8f30443e27cec94c454e7a7fcd8ed482" alt="Quiz night poster: test your knowledge on the last Thursday of the month, 7 to 9pm" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block"></div>
+<div style="padding: 0 28px 28px; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 0.95">Quiz night</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #d8d3c4">Doug and John host eight rounds of eight, picture rounds included. Last Thursday of every month.</p>
+<a href="#" style="color: #E94E25; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; min-height: 44px; display: inline-flex; align-items: center">BOOK A TABLE</a>
+</div>
+</article>
+<article class="fb-card" style="background: #E94E25; color: #231F20; display: flex; flex-direction: column; min-height: 440px; transition: transform 0.25s">
+<div style="padding: 28px; display: flex; justify-content: space-between; align-items: flex-start"><div style="display: flex; flex-direction: column; line-height: 0.9"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">SAT</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 88px">14</span><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">NOVEMBER</span></div><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; border: 1px solid #231F20; padding: 8px 10px 6px">£30</span></div>
+<div style="aspect-ratio: 4 / 3; overflow: hidden; position: relative; margin-bottom: 24px"><img src="/_blob/c45ac924fa5ee2f781573a625fdf1424" alt="Richard leading a brewery tour group beside the brewhouse vessels" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block"></div>
+<div style="padding: 0 28px 28px; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 0.95">Brewery tour</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">A behind the scenes look at life as a brewer at Firebird. More dates 28 Nov, 5 and 19 Dec, or buy an undated voucher.</p>
+<a href="#" style="color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; min-height: 44px; display: inline-flex; align-items: center">BOOK A TOUR</a>
+</div>
+</article>
+<article class="fb-card" style="background: #2CBC9E; color: #231F20; display: flex; flex-direction: column; min-height: 440px; transition: transform 0.25s">
+<div style="padding: 28px; display: flex; justify-content: space-between; align-items: flex-start"><div style="display: flex; flex-direction: column; line-height: 0.9"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">[DAY]</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 88px">[00]</span><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">DECEMBER</span></div><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; border: 1px solid #231F20; padding: 8px 10px 6px">£55</span></div>
+<div style="aspect-ratio: 4 / 3; overflow: hidden; position: relative; margin-bottom: 24px"><img src="/_blob/db77c09dba27f08bb2d61142e2a05abc" alt="A Christmas wreath of fir, pine cones and dried limes being made" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="padding: 0 28px 28px; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 0.95">Christmas wreath making</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Sussex Florals are back at the brewery for an evening of wreath making to kick off Christmas.</p>
+<a href="#" style="color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; min-height: 44px; display: inline-flex; align-items: center">BOOK A PLACE</a>
+</div>
+</article>
+<article class="fb-card" style="background: #5D2D73; color: #FFFDEE; display: flex; flex-direction: column; min-height: 440px; transition: transform 0.25s">
+<div style="padding: 28px; display: flex; justify-content: space-between; align-items: flex-start"><div style="display: flex; flex-direction: column; line-height: 0.9"><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">[DAY]</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 88px">[00]</span><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em">[MONTH]</span></div><span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; border: 1px solid #FFFDEE; padding: 8px 10px 6px">FREE</span></div>
+<div style="aspect-ratio: 4 / 3; overflow: hidden; position: relative; margin-bottom: 24px"><img src="/_blob/ffc90cbc4dee4a6e044d91376d4b5a44" alt="An acoustic guitar resting against a brewing tank" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="padding: 0 28px 28px; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 44px; line-height: 0.95">Open mic night</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Paul Stanworth hosts. Bring a song, a poem or some comedy, or just enjoy the talent with a pint in hand.</p>
+<a href="#" style="color: #FFFDEE; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; min-height: 44px; display: inline-flex; align-items: center">FIND OUT MORE</a>
+</div>
+</article>
+</div>
+<div style="border-top: 2px solid #231F20; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 48px; line-height: 1">Every month at the bar</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #5D2D73; color: #FFFDEE; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">OPEN MIC</li>
+<li style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #231F20; color: #FFFDEE; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">QUIZ NIGHT</li>
+<li style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #E94E25; color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">COMEDY NIGHT</li>
+<li style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #2CBC9E; color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">PAINT AND SIP</li>
+<li style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #FBA91A; color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">BEER AND WINE TASTINGS</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="party" aria-label="Party beer" style="background: #231F20; padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #E94E25">PARTY BEER</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Take the bar home</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #d8d3c4; max-width: 520px">Fresh draught for birthdays, weddings and garden parties. Pick a size, pick a beer, collect from the Brickworks.</p>
+<a href="PartyBeer.dc.html" class="fb-btn" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #E94E25; color: #231F20; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em">PLAN YOUR PARTY</a>
+</div>
+<div style="flex: 999 1 640px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap">
+<div style="flex: 1 1 110px; border: 2px solid #4a4446; height: 320px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.85">1L</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0"><img src="/_blob/343824086bbf6f487b1b80392deaada5" alt="Firebird 1 litre swing-top growler" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #d8d3c4">Almost 2 pints</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #E94E25">[PRICE]</span></div>
+</div>
+<div style="flex: 1 1 110px; border: 2px solid #FFFDEE; height: 360px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.85">2L</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0"><img src="/_blob/8b433b646e772898f3eba4c5ef50d72f" alt="Firebird 2 litre swing-top growler" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #d8d3c4">About 3½ pints</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #E94E25">[PRICE]</span></div>
+</div>
+<div style="flex: 1 1 110px; background: #3a3436; height: 400px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.85">5L</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0"><img src="/_blob/4f812ec74cc8f22a176a897a7b64c0ba" alt="Firebird 5 litre mini keg" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 0 16px rgba(233,78,37,0.35))"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #d8d3c4">About 9 pints</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #E94E25">From £26.75</span></div>
+</div>
+<div style="flex: 1 1 110px; background: #FFFDEE; color: #231F20; height: 440px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.85">10L</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0"><img src="/_blob/0d8e74cc702fac8d0d3761c57f7a0d72" alt="Firebird polypin boxes" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 8px 12px rgba(35,31,32,0.35))"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px">About 18 pints</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #9F3814">From £50.30</span></div>
+</div>
+<div style="flex: 1 1 110px; background: #E94E25; color: #231F20; height: 480px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.85">20L</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0"><img src="/_blob/0d8e74cc702fac8d0d3761c57f7a0d72" alt="Firebird polypin boxes" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 8px 12px rgba(35,31,32,0.45))"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px">About 36 pints</span><span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px">From £92.00</span></div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #3a3436; padding-top: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; line-height: 0.9">Pick your beer</h3>
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; color: #a9a294">TEN BEERS ON DRAUGHT · PRICES FOR 5 LITRES</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{draught}}" as="d" hint-placeholder-count="10">
+<a href="PartyBeer.dc.html" class="fb-card" style="display: flex; flex-direction: column; text-decoration: none; color: #FFFDEE; background: #1b1819; transition: transform 0.25s">
+<div style="aspect-ratio: 5 / 8; overflow: hidden; position: relative">
+<sc-if value="{{d.hasClip}}" hint-placeholder-val="{{ true }}"><img src="{{d.img}}" alt="{{d.name}} pump clip" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+<sc-if value="{{d.hasCan}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 100%; background: {{d.bg}}; display: flex; align-items: center; justify-content: center"><img src="{{d.can}}" alt="{{d.name}}" style="height: 86%; width: auto; display: block"></div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 14px 14px 16px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 1">{{d.name}}</span>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; line-height: 1; color: #E94E25">{{d.price}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="story" aria-label="Our story" style="background: #FFFDEE; color: #231F20; padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 480px; min-height: 560px; background: #E7E2CF; display: flex; align-items: center; justify-content: center; position: relative">
+<img src="/_blob/7472c1d4485db78628c4145db54ef747" alt="Richard and Bill, Firebird's founders, smiling in Firebird polo shirts at the brew kit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block">
+<span style="position: absolute; right: -24px; bottom: -24px; background: #E94E25; color: #231F20; font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; padding: 20px 28px 14px">EST. 2013</span>
+</div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 28px; justify-content: center">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #9F3814">OUR STORY</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 104px; line-height: 0.88">Two old friends. One last brewery.</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">Bill and Richard met at brewing school in Birmingham, then went their separate ways: Bill to run King and Barnes in Horsham, Richard to Courage. In 2012 they caught up over a few beers and decided the only sensible thing was to brew together.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">They found an old brickworks in Rudgwick, built the brewery, and sold their first beer, Heritage XX, at the end of June 2013. It comes from an old recipe of Bill's great-great-grandad.</p>
+<a href="About.dc.html" style="color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em; min-height: 44px; display: inline-flex; align-items: center">READ THE FULL STORY</a>
+</div>
+</div>
+</section>
+
+<section id="green" aria-label="Our sustainability journey" style="position: relative; overflow: hidden; background: #231F20; padding: 160px 40px 120px">
+<img src="/_blob/8a941fb78adb4a6e2fcda89e99e0d29a" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(35,31,32,0.94) 0%, rgba(35,31,32,0.8) 45%, rgba(35,31,32,0.25) 100%)" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 24px; max-width: 760px">
+<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #ABD243">OUR SUSTAINABILITY JOURNEY</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Brewed by the sun. Mostly.</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #e8e3d4; max-width: 600px">Look up next time you visit. The panels on our roof power the brewery on sunny days, and the rest of the process stays as close to home as we can keep it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1100px">
+<div style="background: #ABD243; color: #231F20; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 240px">
+<div style="margin: -32px -32px 4px; aspect-ratio: 16 / 10; overflow: hidden; position: relative"><img src="/_blob/475011b6dd9b42065a56f876f471e6c5" alt="Rows of solar panels" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 0.95; margin-top: auto">Solar on the roof</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Our solar panels supply the brewery's energy whenever the sun is out.</p>
+</div>
+<div style="background: #FFFDEE; color: #231F20; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 240px">
+<div style="margin: -32px -32px 4px; aspect-ratio: 16 / 10; overflow: hidden; position: relative"><img src="/_blob/ab653daf5bb8f7844e9aff3f2cc40c57" alt="A field of ripe barley in front of a maltings" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block"></div>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 0.95; margin-top: auto">UK grown malt</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">We source our malt from here in the UK.</p>
+</div>
+<div style="background: #E94E25; color: #231F20; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 240px">
+<div style="margin: -32px -32px 4px; aspect-ratio: 16 / 10; overflow: hidden; position: relative"><img src="/_blob/5e75de22e22749c64d783a93c3de67e8" alt="Dairy cows feeding on spent grain" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; display: block"></div>
+<h3 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 0.95; margin-top: auto">Spent grain to local farms</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Once brewing is done, our spent grain goes to local farms instead of going to waste.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="shop" aria-label="Shop" style="background: #231F20; padding: 120px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div id="bestsellers" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3em; color: #E94E25">SHOP ONLINE</p><h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Best sellers</h2></div>
+<a href="Shop.dc.html" style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em">SHOP ALL</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{best}}" as="p" hint-placeholder-count="6">
+<a href="Beer.dc.html" class="fb-card" style="display: flex; flex-direction: column; text-decoration: none; color: #FFFDEE; transition: transform 0.25s">
+<div style="position: relative; height: 300px; background: {{p.bg}}; display: flex; align-items: flex-end; justify-content: center; overflow: hidden">
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.name}}" style="height: 270px; width: auto; display: block"></sc-if>
+<sc-if value="{{p.noImg}}" hint-placeholder-val="{{ false }}"><span style="align-self: center; font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 0.9; text-align: center; color: {{p.fg}}; padding: 16px">{{p.big}}</span></sc-if>
+<span style="position: absolute; top: 12px; left: 12px; background: #FFFDEE; color: #231F20; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.18em; padding: 6px 8px 4px">{{p.tag}}</span>
+</div>
+<div style="padding: 16px 4px 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1">{{p.name}}</span>
+<span style="font-size: 14px; color: #a9a294">{{p.size}}</span>
+<span style="font-size: 17px; font-weight: 600; color: #E94E25">{{p.price}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+<div style="height: 1px; background: #3a3436; margin: 24px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 120px; line-height: 0.86">Wear the bird</h2>
+<a href="Shop.dc.html" style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em">SHOP EVERYTHING</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{merch}}" as="m" hint-placeholder-count="6">
+<a href="#" class="fb-card" style="background: {{m.bg}}; color: {{m.fg}}; min-height: 300px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform 0.25s">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; opacity: 0.75">{{m.tag}}</span>
+<sc-if value="{{m.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="{{m.name}}" style="height: 210px; width: auto; display: block; align-self: center; margin: 8px 0"></sc-if>
+<sc-if value="{{m.hasPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="{{m.alt}}" style="width: calc(100% + 48px); aspect-ratio: 1 / 1; object-fit: cover; object-position: {{m.pos}}; display: block; margin: 14px -24px"></sc-if>
+<sc-if value="{{m.hasCard}}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="{{m.name}}" style="width: 100%; height: auto; display: block; margin: 12px 0; box-shadow: 0 10px 24px rgba(0,0,0,0.3)"></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 0.95">{{m.name}}</span><span style="font-size: 17px; font-weight: 600">{{m.price}}</span></div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Newsletter" style="background: #E94E25; color: #231F20; padding: 88px 40px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 96px; line-height: 0.86; flex: 1 1 480px">New beer Friday.<br>Hear it first.</h2>
+<form style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
+<label for="fb-email" style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em">YOUR EMAIL</label>
+<div style="display: flex; gap: 0; flex-wrap: wrap">
+<input id="fb-email" type="email" placeholder="you@example.com" style="flex: 1 1 240px; min-height: 60px; border: 2px solid #231F20; background: #FFFDEE; color: #231F20; padding: 0 20px; font-family: 'Barlow', sans-serif; font-size: 18px">
+<button type="button" class="fb-btn" style="min-height: 64px; padding: 0 32px; border: 0; background: #231F20; color: #FFFDEE; font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; cursor: pointer">SIGN UP</button>
+</div>
+</form>
+</div>
+</section>
+
+<footer style="background: #231F20; padding: 88px 40px 40px; color: #d8d3c4">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+<img src="/_blob/1500aa5c8ee0b7b4e4e503846b0aabd9" alt="Firebird Brewing Company" style="height: 120px; width: auto; display: block">
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; min-width: 220px">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">FIND US</span>
+<span>The Old Brickworks<br>Lynwick Street, Rudgwick<br>West Sussex RH12 3UW</span>
+<span>///haggis.galloping.shepherdess</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; min-width: 220px">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">OPENING HOURS</span>
+<span>Mon to Wed 9am to 5pm<br>Thu 9am to 9pm<br>Fri 9am to 10pm<br>Sat 11am to 10pm<br>Sun 11am to 5pm</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; min-width: 220px">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">SAY HELLO</span>
+<a href="tel:01403823180" style="color: #FFFDEE">01403 823180</a>
+<a href="mailto:hello@firebird.beer" style="color: #FFFDEE">hello@firebird.beer</a>
+<span>Trade enquiries welcome</span>
+<span style="display: flex; gap: 10px; margin-top: 8px">
+<a href="https://www.facebook.com/FirebirdBrewing" aria-label="Firebird on Facebook" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4a4446; display: flex; align-items: center; justify-content: center; color: #FFFDEE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="https://www.instagram.com/firebirdbrewing" aria-label="Firebird on Instagram" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4a4446; display: flex; align-items: center; justify-content: center; color: #FFFDEE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg></a>
+<span style="align-self: center; font-size: 14px">@FirebirdBrewing</span>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; min-width: 180px">
+<span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.22em; color: #E94E25">SHOP</span>
+<a href="Shop.dc.html" style="color: #FFFDEE">Buy online</a>
+<a href="BreweryShop.dc.html" style="color: #FFFDEE">Brewery shop</a>
+<a href="About.dc.html" style="color: #FFFDEE">About us</a>
+<a href="PartyBeer.dc.html" style="color: #FFFDEE">Party beer</a>
+<a href="#" style="color: #FFFDEE">Brewery shop</a>
+<a href="Events.dc.html" style="color: #FFFDEE">Tours and events</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #3a3436; padding-top: 28px; font-size: 14px; color: #a9a294">
+<span>© 2026 Firebird Brewing Company. Over 18s only for alcohol sales. Please drink responsibly.</span>
+<span style="display: flex; gap: 8px 24px; flex-wrap: wrap"><a href="#" style="color: #a9a294">Contact information</a><a href="#" style="color: #a9a294">Privacy policy</a><a href="#" style="color: #a9a294">Refund policy</a><a href="#" style="color: #a9a294">Shipping policy</a><a href="#" style="color: #a9a294">Terms of service</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startBeer":{"editor":"enum","options":["workethic","bohemia","parody","coffeeporter","tablemanners","heritage","pacificgem"],"default":"workethic"},"autoRotate":{"editor":"boolean","default":true},"showAgeCheck":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":10100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: null, filter: 'all', slide: 0, shopOpen: false, ageOk: false };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ slide: (this.state.slide + 1) % 4 }), 6000);
+    this.startBeerTimer();
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.beerTimer); }
+  startBeerTimer() {
+    clearInterval(this.beerTimer);
+    if (this.props.autoRotate === false) return;
+    const ids = ['workethic', 'bohemia', 'parody', 'coffeeporter', 'tablemanners', 'heritage', 'pacificgem'];
+    this.beerTimer = setInterval(() => {
+      const cur = this.state.sel || this.props.startBeer || 'workethic';
+      const i = ids.indexOf(cur);
+      this.setState({ sel: ids[(i + 1) % ids.length] });
+    }, 5000);
+  }
+  pickBeer(id) {
+    this.setState({ sel: id });
+    this.startBeerTimer();
+  }
+  goSlide(i) {
+    clearInterval(this.timer);
+    this.setState({ slide: (i + 4) % 4 });
+    this.timer = setInterval(() => this.setState({ slide: (this.state.slide + 1) % 4 }), 6000);
+  }
+  renderVals() {
+    const sdefs = [
+      { eyebrow: 'THE OLD BRICKWORKS, RUDGWICK', img: '/_blob/8a941fb78adb4a6e2fcda89e99e0d29a', alt: 'The Firebird brewery building with people at picnic tables outside on a sunny evening', pos: '50% 60%', caption: 'Our home since 2013: a derelict brickworks brought back to life.' },
+      { eyebrow: 'LIVE MUSIC ON THE BREWERY FLOOR', img: '/_blob/be28d07f4714f23b22612be144c9da29', alt: 'A guitarist playing to a crowd at long tables in front of the brewing tanks', pos: '50% 40%', caption: 'Live music among the tanks, with extra tables on Friday and Saturday nights.' },
+      { eyebrow: 'THE MEZZANINE BAR', img: '/_blob/c93d0981e6f7121358754199cf35c0e3', alt: 'The neon Firebird sign glowing on the mezzanine bar railing', pos: '50% 45%', caption: 'Up to eight Firebird beers on cask and keg, upstairs above the brew kit.' },
+      { eyebrow: 'POURED FRESH', img: '/_blob/8f5a3c542663a3b8f96ac2601852bc1c', alt: 'A hazy pint in a Firebird glass held at the bar', pos: '50% 50%', caption: 'Every beer is brewed right here, a few steps from the bar.' }
+    ];
+    const si = this.state.slide;
+    const slides = sdefs.map((s, i) => Object.assign({}, s, { op: i === si ? 1 : 0, zoom: i === si ? 1.06 : 1, hidden: i === si ? 'false' : 'true', label: 'Photo ' + (i + 1) + ': ' + s.eyebrow.toLowerCase(), pressed: i === si ? 'true' : 'false', w: i === si ? '32px' : '12px', dot: i === si ? '#E94E25' : '#FFFDEE', pick: () => this.goSlide(i) }));
+    const slide = sdefs[si];
+    const prevSlide = () => this.goSlide(si - 1), nextSlide = () => this.goSlide(si + 1);
+    const C = '#231F20', P = '#FFFDEE';
+    const beers = [
+      { id: 'workethic', name: 'Work Ethic', style: 'NEW ENGLAND IPA', abv: '5.0%', claim: 'VEGAN', desc: 'SHAMELESSLY HOPPED', note: 'Deliberately cloudy, with a huge hop infusion for aroma and only a whisper of bitterness.', price: '£88.20', pack: '24 x 440ml cans. On tap at the bar and in 1 to 20 litre draught.', g: '#09BEF2', g2: '#E9EB15', lead: '#FBA91A', ink: C, leadInk: C, img: '/_blob/360e7e1bcb38e61c91d297cffbd5e767' },
+      { id: 'bohemia', name: 'Bohemia', style: 'LAGER', abv: '4.8%', claim: 'GLUTEN FREE', desc: 'SMOOTH PILSNER', note: 'Brewed cool with Czech Saaz hops and matured below zero for weeks. Crisp, floral, a little spicy.', price: 'FROM £29.90', pack: '330ml bottles (filtered) or 440ml cans (unfiltered). On tap and in 1 to 20 litre draught.', g: '#5FC6BF', g2: '#ABD243', lead: '#E2552A', ink: C, leadInk: P, img: '/_blob/8922522443f32efe1dbe29f7ad836b47' },
+      { id: 'parody', name: 'Parody', style: 'SESSION IPA', abv: '4.5%', claim: 'GLUTEN FREE', desc: 'A STORM OF HOPS', note: 'A big malt base under modern and traditional hops. Powerful bitterness, huge aroma.', price: '£80.00', pack: '24 x 440ml cans. On tap and in 1 to 20 litre draught.', g: '#1EA0DA', g2: '#F2D21B', lead: '#E83A5C', ink: C, leadInk: C, img: '/_blob/5108706af954084cc417df84e8257265' },
+      { id: 'coffeeporter', name: 'Coffee Porter', style: 'BALTIC PORTER', abv: '5.5%', claim: 'GOLD MEDAL', desc: 'DOUBLE COLD BREWED', note: 'Brazilian Peaberry and Colombian Suarez beans over a rich, chocolatey backbone.', price: '£88.20', pack: '24 x 440ml cans. On tap at the bar.', g: '#0D0800', g2: '#7B5838', lead: '#EEE7CC', ink: P, leadInk: C, img: '/_blob/b5dcc9b3bcda30a40982f926289a9919' },
+      { id: 'tablemanners', name: 'Table Manners', style: 'TABLE BEER', abv: '2.8%', claim: 'VEGAN', desc: 'WORK ETHIC’S LITTLE BROTHER', note: 'Same great taste and aroma, much less alcohol. Hopped with Mosaic and Citra.', price: '£72.10', pack: '24 x 440ml cans. On tap and in 1 to 20 litre draught.', g: '#9BD8CF', g2: '#F4B6C9', lead: C, ink: C, leadInk: P, img: '/_blob/a8b790813ba0d5d98caac9103c3fcd48' },
+      { id: 'heritage', name: 'Heritage', style: 'SUSSEX BEST', abv: '4.0%', claim: 'GLUTEN FREE', desc: 'A SUSSEX CLASSIC', note: 'From an old recipe of Bill’s great-great-grandad. Full malt, robust bitterness, a hint of dried fruit.', price: '£36.30', pack: '12 x 500ml bottles. On tap and in 1 to 20 litre draught.', g: '#EBDBDC', g2: '#FBF7EB', lead: '#640901', ink: C, leadInk: P, img: '/_blob/3a145c1ec9e84b2a7f6e52b64e89349c' },
+      { id: 'pacificgem', name: 'Pacific Gem', style: 'SINGLE HOP', abv: '4.2%', claim: 'GLUTEN FREE', desc: 'NZ SOUTH ISLAND', note: 'One New Zealand hop. Pale straw, a pronounced bitterness and a berry fruit aroma.', price: '£80.00', pack: '24 x 440ml cans. On tap and in 1 to 20 litre draught.', g: '#E4EEBC', g2: '#F9FAE0', lead: '#95B853', ink: C, leadInk: C, img: '/_blob/d1f7efc1ca5c831c7c3c2acd7aa89a32' }
+    ];
+    const selId = this.state.sel || this.props.startBeer || 'workethic';
+    let idx = beers.findIndex(b => b.id === selId); if (idx < 0) idx = 0;
+    const cur = beers[idx];
+    const hero = Object.assign({}, cur, { upper: cur.name.toUpperCase(), no: '0' + (idx + 1), count: 'FEATURED BEER 0' + (idx + 1) + ' / 0' + beers.length });
+    const pills = beers.map(b => Object.assign({}, b, { upper: b.name.toUpperCase(), pressed: b.id === cur.id ? 'true' : 'false', ring: b.id === cur.id ? P : '#4a4446', pick: () => this.pickBeer(b.id) }));
+
+    const CAN = '440ML CAN', TAP = 'ON TAP', DR = '1 TO 20 LITRES';
+    const all = [
+      { name: 'Heritage', style: 'SUSSEX BEST · 4.0%', lead: '#C9434A', grp: 'bitter', img: '/_blob/3a145c1ec9e84b2a7f6e52b64e89349c', fmts: ['500ML BOTTLE', TAP, DR] },
+      { name: 'Bohemia', style: 'LAGER · 4.8%', lead: '#E2552A', grp: 'lager', img: '/_blob/8922522443f32efe1dbe29f7ad836b47', fmts: ['330ML BOTTLE', CAN, TAP, DR] },
+      { name: 'Pure Helles', style: 'HELLES LAGER · 4.2%', lead: '#3BA3DB', grp: 'lager', img: '/_blob/8aa690d80d0d489a1a7dd0b37447b688', fmts: [CAN, TAP, DR] },
+      { name: 'Festbier', style: 'STRONG LAGER · 6.0%', lead: '#F7C21B', grp: 'lager', img: '', clip: '/_blob/bf6ba3002910dbad6a8b49ddb147b0bd', fmts: [TAP, DR] },
+      { name: 'Two Horses', style: 'PALE ALE · 3.8%', lead: '#9E0D63', grp: 'pale', img: '', clip: '/_blob/c836a698b170207d9e9ff17688b8c148', fmts: [TAP, DR] },
+      { name: 'Pacific Gem', style: 'SINGLE HOP PALE · 4.2%', lead: '#95B853', grp: 'pale', img: '/_blob/d1f7efc1ca5c831c7c3c2acd7aa89a32', fmts: [CAN, TAP, DR] },
+      { name: 'Parody', style: 'SESSION IPA · 4.5%', lead: '#E83A5C', grp: 'pale', img: '/_blob/5108706af954084cc417df84e8257265', fmts: [CAN, TAP, DR] },
+      { name: 'Work Ethic', style: 'NEW ENGLAND IPA · 5.0%', lead: '#FBA91A', grp: 'pale', img: '/_blob/360e7e1bcb38e61c91d297cffbd5e767', fmts: [CAN, TAP, DR] },
+      { name: 'Overtime', style: 'HAZY IPA · 5.5%', lead: '#F2D21B', grp: 'pale', img: '/_blob/719222a1d1248ad27360e7de874910ae', fmts: [CAN, TAP, DR] },
+      { name: 'Table Manners', style: 'TABLE BEER · 2.8%', lead: '#F4B6C9', grp: 'pale', img: '/_blob/a8b790813ba0d5d98caac9103c3fcd48', fmts: [CAN, TAP, DR] },
+      { name: 'Coffee Porter', style: 'PORTER · 5.5%', lead: '#EEE7CC', grp: 'bitter', img: '/_blob/b5dcc9b3bcda30a40982f926289a9919', fmts: [CAN, TAP] }
+    ].map(r => Object.assign({}, r, { hasImg: !!r.img, hasClip: !r.img && !!r.clip, chips: r.fmts.map(t => ({ t })) }));
+    const draught = [
+      { name: 'Heritage', price: '£26.75', img: '/_blob/22dd06334b1962e083d29bce3644437c' },
+      { name: 'Bohemia', price: '£29.50', img: '/_blob/a7a28e84675ed334a40c625c74df9adb' },
+      { name: 'Pure Helles', price: '£29.50', img: '/_blob/dc61a3f5e0c11391be142703a471e924' },
+      { name: 'Festbier', price: '£40.00', img: '/_blob/bf6ba3002910dbad6a8b49ddb147b0bd' },
+      { name: 'Two Horses', price: '£26.75', img: '/_blob/c836a698b170207d9e9ff17688b8c148' },
+      { name: 'Parody', price: '£28.90', img: '/_blob/276772717f18a5248b7936ac8ec00afc' },
+      { name: 'Overtime', price: '£40.00', img: '/_blob/e33b01987d65b306814e4760c8457595' },
+      { name: 'Table Manners', price: '£26.75', img: '/_blob/343cd6281cef264735f38f3ec59780cc' },
+      { name: 'Work Ethic', price: '£37.45', img: '/_blob/d2bae895cc2dccd49c35fe423d442835' },
+      { name: 'Pacific Gem', price: '[PRICE]', can: '/_blob/d1f7efc1ca5c831c7c3c2acd7aa89a32', bg: '#E4EEBC' }
+    ].map(d => Object.assign({}, d, { hasClip: !!d.img, hasCan: !d.img }));
+    const archive = [
+      { name: 'The Twins', style: 'DOUBLE IPA · 7.0%', img: '/_blob/d658ccad6e04818827166a5d4ba5af9f' },
+      { name: 'Vice', style: 'HEFEWEIZEN · 5.0%', img: '/_blob/368c2271431d239056c740de465659dd' },
+      { name: 'Mexican Lager', style: 'LIMITED EDITION · 4.3%', img: '/_blob/8e6cb9099d2f265098b42113064a0fac' },
+      { name: 'Dark Drift', style: 'CHOCOLATE STOUT · 5.0%', img: '/_blob/a2b8342dbee18101e0a4eb19937b0c3d' },
+      { name: 'Force of Habit', style: 'DOPPELBOCK · 7.5%', img: '/_blob/7c629f98165f41c6f813ac63b238d2a0' },
+      { name: 'Old Ale', style: 'WARMING AND DARK · 4.5%', img: '/_blob/914e8724ff2435c191470fbd54e9226d' },
+      { name: 'Festive 51', style: 'STRONG SUSSEX ALE · 4.8%', img: '/_blob/7a2a271feb43b52bd38e00b01f50dd3d' },
+      { name: 'Mandarina', style: 'WHITE IPA', img: '/_blob/001959b0e1e13419f0a36a230d73d5b7' },
+      { name: 'El Dorado', style: 'SINGLE HOP PALE', img: '/_blob/f460b65f21e089264b6e291dfb58feac' },
+      { name: 'Mojave', style: 'BRUT IPA', img: '/_blob/60cb43c2da51ddcce86c0d539227a097' }
+    ];
+    const fdefs = [['all', 'ALL 11'], ['pale', 'PALES AND IPAS'], ['lager', 'LAGERS'], ['bitter', 'BITTER AND DARK']];
+    const f = this.state.filter;
+    const filters = fdefs.map(([id, label]) => ({ label, pressed: id === f ? 'true' : 'false', bg: id === f ? P : 'transparent', fg: id === f ? C : P, border: id === f ? P : '#4a4446', pick: () => this.setState({ filter: id }) }));
+    const range = f === 'all' ? all : all.filter(r => r.grp === f);
+
+    const days = [['Monday', '9am to 5pm'], ['Tuesday', '9am to 5pm'], ['Wednesday', '9am to 5pm'], ['Thursday', '9am to 9pm'], ['Friday', '9am to 10pm'], ['Saturday', '11am to 10pm'], ['Sunday', '11am to 5pm']];
+    const today = (new Date().getDay() + 6) % 7;
+    const hours = days.map(([d, t], i) => ({ d: i === today ? d + ' (today)' : d, t, bg: i === today ? '#E94E25' : 'transparent', fg: i === today ? C : P, weight: i === today ? 600 : 400 }));
+    const closes = days[today][1].split(' to ')[1];
+    const openNow = 'OPEN TODAY UNTIL ' + closes.toUpperCase();
+    const todayLine = 'OPEN TODAY ' + days[today][1].toUpperCase();
+
+    const merch = [
+      { name: 'Grey hoodie', price: '£42.00', tag: 'CLOTHING', bg: '#3a3436', fg: P, hasPhoto: true, img: '/_blob/5aa08c89dfa2ccd7f5f7fd67dcf20943', alt: 'The grey Firebird hoodie, with the logo across the back', pos: '50% 40%' },
+      { name: 'Heritage T-shirt', price: '£20.00', tag: 'CLOTHING', bg: '#9F3814', fg: P, hasPhoto: true, img: '/_blob/4d4055a95d3a5a2aaf0cc034298c7e4a', alt: 'The burgundy Firebird T-shirt with the logo on the chest', pos: '50% 40%' },
+      { name: 'Embroidered beanie', price: '£16.00', tag: 'CLOTHING', bg: '#E94E25', fg: C, hasPhoto: true, img: '/_blob/20b735f34dea47ae0576cc008a75b5fb', alt: 'The black Firebird beanie with the embroidered logo', pos: '50% 55%' },
+      { name: 'Nucleated pint glass', price: 'From £5.00', tag: 'GLASSWARE', bg: '#FFFDEE', fg: C, hasPhoto: true, img: '/_blob/cca6d154b99a1d9f5c8f6e3cb19797cd', alt: 'The Firebird pint glass printed with the logo and a flock of coloured birds', pos: '50% 50%' },
+      { name: 'Mixed case of 12', price: '£37.70', tag: 'BEER', bg: '#09BEF2', fg: C, hasImg: true, img: '/_blob/dc3d8b89b2e50f8334ebb462896c4eb5' },
+      { name: 'Gift card', price: 'From £10', tag: 'GIFTS', bg: '#ABD243', fg: C, hasCard: true, img: '/_blob/700ec3dc5ffa07d8d83b5a376ad51637' }
+    ];
+    const best = [
+      { name: 'Heritage', size: '12 x 500ml bottles', price: '£36.30', tag: 'BOTTLES', bg: '#EBDBDC', img: '/_blob/3a145c1ec9e84b2a7f6e52b64e89349c' },
+      { name: 'Mixed case', size: '12 bottles and cans', price: '£37.70', tag: 'MIXED', bg: '#E94E25', fg: C, img: '/_blob/dc3d8b89b2e50f8334ebb462896c4eb5' },
+      { name: 'Work Ethic NEIPA', size: '5 litre draught', price: '£37.45', tag: 'DRAUGHT', bg: '#09BEF2', img: '/_blob/d2bae895cc2dccd49c35fe423d442835' },
+      { name: 'Bohemia Pilsner', size: '5 litre draught', price: '£29.50', tag: 'DRAUGHT', bg: '#5FC6BF', img: '/_blob/a7a28e84675ed334a40c625c74df9adb' },
+      { name: 'Brewery tour', size: 'Dated or voucher', price: '£30.00', tag: 'EXPERIENCE', bg: '#5D2D73', fg: P, big: 'Behind the scenes' },
+      { name: 'Work Ethic', size: '24 x 440ml cans', price: '£88.20', tag: 'CANS', bg: '#E9EB15', img: '/_blob/360e7e1bcb38e61c91d297cffbd5e767' }
+    ].map(p => Object.assign({}, p, { hasImg: !!p.img, noImg: !p.img }));
+    const showAge = this.props.showAgeCheck === true && !this.state.ageOk;
+    return { draught, archive, best, showAge, enterAge: () => this.setState({ ageOk: true }),
+      shopOpen: this.state.shopOpen, shopColor: this.state.shopOpen ? '#E94E25' : P,
+      toggleShop: () => this.setState({ shopOpen: !this.state.shopOpen }),
+      slides, slide, prevSlide, nextSlide, hero, beers: pills, filters, range, hours, openNow, todayLine, merch };
+  }
+}
+</script>
+</body>
+</html>
