@@ -22,7 +22,7 @@ export function badge(project: Project): { label: string; className: string } {
  */
 export function accessHref(title: string): string {
   const { email, linkedin } = profile.links;
-  if (email) return `mailto:${email}?subject=${encodeURIComponent(`Access to the ${title} demo`)}`;
+  if (email) return `mailto:${email}?subject=${encodeURIComponent(`Access to the ${title.split(":")[0]} demo`)}`;
   if (linkedin) return linkedin;
   return '/#contact';
 }

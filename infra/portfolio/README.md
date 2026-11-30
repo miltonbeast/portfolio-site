@@ -11,6 +11,7 @@ Everything that serves martyneast.co.uk, in `rg-portfolio-prod`. Deploy after `i
 | A record (alias) | `@` | Follows the Static Web App, so there is no IP address to maintain |
 | CNAME | `www` | Points at the Static Web App's default hostname, then redirects to the apex |
 | TXT | `@` | SPF `v=spf1 -all` (this domain sends no email) and the apex validation token |
+| MX | `@` | `mx1.improvmx.com` (10) and `mx2.improvmx.com` (20): ImprovMX forwards `hello@` to a private inbox, which is set in ImprovMX only |
 | TXT | `_dmarc` | DMARC `p=reject`, so spoofed mail claiming to be from the domain is rejected |
 
 Running cost: about £0.40 a month for the DNS zone. The Static Web App Free plan is £0.
