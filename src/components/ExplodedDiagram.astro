@@ -1,0 +1,459 @@
+---
+/**
+ * Exploded layer diagram: an isometric stack of layers, from what a visitor sees
+ * at the top to the foundations underneath, with dashed connectors showing which
+ * part of one layer supports which part of the layer above.
+ *
+ * Without JavaScript it renders as a static exploded diagram followed by a plain
+ * list of the layers, so nothing is hidden. With JavaScript, scrolling through the
+ * steps (or choosing a layer from the buttons) lifts the layers apart one at a
+ * time, and readers can switch between a plain English and a technical account.
+ *
+ * Data comes from the `diagram` field in a project's front matter: see
+ * docs/exploded-diagram.md.
+ */
+import { layoutDiagram, GEOMETRY, type Diagram } from '../diagram';
+
+interface Props {
+  diagram: Diagram;
+  /** Used to make element ids unique when a page has more than one diagram. */
+  id: string;
+}
+const { diagram, id } = Astro.props;
+const layout = layoutDiagram(diagram);
+const topFirst = [...layout.layers].reverse();
+const count = topFirst.length;
+const titleId = `${id}-title`;
+const descId = `${id}-desc`;
+const itemsById = new Map(layout.layers.flatMap((l) => l.items.map((i) => [i.id, i.label] as const)));
+const description =
+  `${count} layers, from the top: ` +
+  topFirst.map((l) => `${l.name} (${l.items.map((i) => i.label).join(', ')})`).join('; ') +
+  '.' +
+  (layout.links.length
+    ? ' Connections: ' + layout.links.map((l) => `${itemsById.get(l.from)} supports ${itemsById.get(l.to)}`).join('; ') + '.'
+    : '');
+---
+<section class="xd" id={id} data-xd aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`}>{diagram.title}</h2>
+
+  <div class="xd-body">
+    <div class="xd-stage">
+      <div class="xd-controls" data-xd-controls hidden>
+        <div class="xd-audience" role="group" aria-label="Explain it">
+          <button type="button" data-xd-audience="plain" aria-pressed="true">Simply</button>
+          <button type="button" data-xd-audience="technical" aria-pressed="false">Technically</button>
+        </div>
+        <div class="xd-jump" role="group" aria-label="Show a layer">
+          <button type="button" data-xd-go="overview" aria-pressed="true">All</button>
+          {topFirst.map((layer) => (
+            <button type="button" data-xd-go={layer.id} aria-pressed="false">
+              <span class="xd-badge" aria-hidden="true">{layer.number}</span>
+              <span class="xd-jump-name">{layer.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <svg
+        class="xd-svg"
+        viewBox={layout.viewBox}
+        role="img"
+        aria-labelledby={`${titleId} ${descId}`}
+        data-gap={GEOMETRY.gap}
+        data-stack-gap={GEOMETRY.stackGap}
+        data-lift={GEOMETRY.lift}
+        data-narrow-gap={GEOMETRY.narrowGap}
+        data-narrow-lift={GEOMETRY.narrowLift}
+        data-view-box={layout.viewBox}
+        data-view-box-narrow={layout.viewBoxNarrow}
+      >
+        <title id={titleId}>{diagram.title}: exploded diagram</title>
+        <desc id={descId}>{description}</desc>
+        {layout.layers.map((layer) => (
+          <>
+            <g class="xd-layer" data-xd-layer={layer.id} data-index={layer.index}>
+              <polygon class="xd-plate-side" points={layer.right} />
+              <polygon class="xd-plate-side xd-plate-front" points={layer.left} />
+              <polygon class="xd-plate" points={layer.top} />
+              <g class="xd-number" aria-hidden="true">
+                <circle cx={layer.badge[0]} cy={layer.badge[1]} r="12" />
+                <text x={layer.badge[0]} y={layer.badge[1] + 4.5}>{layer.number}</text>
+              </g>
+              {[...layer.items]
+                .sort((a, b) => a.plan[0] + a.plan[1] - (b.plan[0] + b.plan[1]))
+                .map((item) => (
+                  <g class="xd-item">
+                    <polygon class="xd-item-right" points={item.right} />
+                    <polygon class="xd-item-left" points={item.left} />
+                    <polygon class="xd-item-top" points={item.top} />
+                  </g>
+                ))}
+              {layer.items.map((item) => (
+                <g class="xd-label">
+                  <rect x={item.labelX - item.labelW / 2} y={item.labelY - 15} width={item.labelW} height="22" rx="6" />
+                  <text x={item.labelX} y={item.labelY}>{item.label}</text>
+                </g>
+              ))}
+            </g>
+            {layout.linksByLayer[layer.index].map((link) => (
+              <line
+                class="xd-link"
+                data-xd-link
+                data-lower={link.lower}
+                data-upper={link.upper}
+                x1={link.x1}
+                y1={link.y1}
+                x2={link.x2}
+                y2={link.y2}
+              />
+            ))}
+          </>
+        ))}
+      </svg>
+    </div>
+
+    <ol class="xd-steps">
+      <li class="xd-step" data-xd-step="overview">
+        {diagram.intro && <p class="xd-intro">{diagram.intro}</p>}
+        <p class="xd-hint" data-xd-hint hidden>
+          Scroll on, or pick a layer above the diagram, to lift the layers apart one at a time. Choose <strong>Technically</strong> for the engineering detail.
+        </p>
+        <button type="button" class="xd-next" data-xd-go={topFirst[0].id} hidden>Start with layer 1: {topFirst[0].name}</button>
+      </li>
+      {topFirst.map((layer, i) => (
+        <li class="xd-step" data-xd-step={layer.id}>
+          <p class="xd-kicker">
+            <span class="xd-badge" aria-hidden="true">{layer.number}</span>
+            Layer {layer.number} of {count}: {layer.role}
+          </p>
+          <h3>{layer.name}</h3>
+          <div class="xd-plain">
+            <p class="xd-audience-label">In plain English</p>
+            <p>{layer.plain}</p>
+          </div>
+          <div class="xd-technical">
+            <p class="xd-audience-label">Technically</p>
+            <p>{layer.technical}</p>
+            <ul class="xd-parts">
+              {layer.items.map((item) => (
+                <li><strong>{item.label}.</strong> {item.detail}</li>
+              ))}
+            </ul>
+          </div>
+          {layout.linksByLayer[layer.index].length > 0 && (
+            <div class="xd-supports">
+              <p class="xd-audience-label">Holds up the layer above</p>
+              <ul>
+                {layout.linksByLayer[layer.index].map((link) => (
+                  <li>
+                    <strong>{itemsById.get(link.from)}</strong> to <strong>{itemsById.get(link.to)}</strong>: {link.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {topFirst[i + 1] ? (
+            <button type="button" class="xd-next" data-xd-go={topFirst[i + 1].id} hidden>
+              Next, layer {i + 2}: {topFirst[i + 1].name}
+            </button>
+          ) : (
+            <button type="button" class="xd-next" data-xd-go="overview" hidden>Back to all layers</button>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  type Mode = 'stacked' | 'overview' | number;
+
+  const DURATION = 650;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Wide screens: sticky diagram, steps driven by scrolling.
+  // Narrow screens: one step at a time, driven by the buttons.
+  const wide = window.matchMedia('(min-width: 56rem)');
+
+  function setup(root: HTMLElement) {
+    const svg = root.querySelector<SVGSVGElement>('.xd-svg');
+    if (!svg) return;
+    const data = svg.dataset;
+    const gap = Number(data.gap);
+    const stackGap = Number(data.stackGap);
+
+    const layers = [...svg.querySelectorAll<SVGGElement>('[data-xd-layer]')].sort(
+      (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
+    );
+    const count = layers.length;
+    const indexOf = new Map(layers.map((el) => [el.dataset.xdLayer!, Number(el.dataset.index)]));
+    const links = [...svg.querySelectorAll<SVGLineElement>('[data-xd-link]')].map((el) => ({
+      el,
+      lower: Number(el.dataset.lower),
+      upper: Number(el.dataset.upper),
+      y1: el.y1.baseVal.value,
+      y2: el.y2.baseVal.value,
+    }));
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-xd-step]')];
+    const goButtons = [...root.querySelectorAll<HTMLButtonElement>('.xd-jump [data-xd-go]')];
+    const nextButtons = [...root.querySelectorAll<HTMLButtonElement>('.xd-next')];
+    const audienceButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-xd-audience]')];
+
+    root.classList.add('is-enhanced');
+    root.dataset.audience = 'plain';
+    root.querySelector('[data-xd-controls]')?.removeAttribute('hidden');
+    root.querySelector('[data-xd-hint]')?.removeAttribute('hidden');
+    nextButtons.forEach((b) => b.removeAttribute('hidden'));
+
+    // Vertical offset of each layer (by index from the base) for a given mode.
+    function offsetsFor(mode: Mode): number[] {
+      const spacing = mode === 'stacked' ? stackGap : Number(wide.matches ? data.gap : data.narrowGap);
+      const lift = Number(wide.matches ? data.lift : data.narrowLift);
+      return layers.map((_, i) => {
+        const squash = i * (gap - spacing);
+        if (typeof mode !== 'number' || mode === count - 1) return squash;
+        return squash + (i <= mode ? lift / 2 : -lift / 2);
+      });
+    }
+
+    let mode: Mode = 'overview';
+    let current = offsetsFor(mode);
+    let frame = 0;
+
+    function draw(offsets: number[]) {
+      layers.forEach((el, i) => el.setAttribute('transform', `translate(0 ${offsets[i].toFixed(2)})`));
+      for (const link of links) {
+        link.el.setAttribute('y1', (link.y1 + offsets[link.lower]).toFixed(2));
+        link.el.setAttribute('y2', (link.y2 + offsets[link.upper]).toFixed(2));
+      }
+      current = offsets;
+    }
+
+    function animateTo(target: number[]) {
+      cancelAnimationFrame(frame);
+      if (reducedMotion.matches) return draw(target);
+      const start = current.slice();
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / DURATION);
+        const k = ease(t);
+        draw(start.map((s, i) => s + (target[i] - s) * k));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+
+    function show(next: Mode, instant = false) {
+      mode = next;
+      if (instant) draw(offsetsFor(next));
+      else animateTo(offsetsFor(next));
+
+      const active = typeof next === 'number' ? next : -1;
+      root.classList.toggle('has-active', active >= 0);
+      layers.forEach((el, i) => el.classList.toggle('is-active', i === active));
+      for (const link of links) {
+        link.el.classList.toggle('is-active', link.lower === active || link.upper === active);
+      }
+      const activeId = active >= 0 ? layers[active].dataset.xdLayer : 'overview';
+      goButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.xdGo === activeId)));
+      steps.forEach((s) => s.classList.toggle('is-current', s.dataset.xdStep === activeId));
+    }
+
+    function modeFor(stepId: string | undefined): Mode {
+      if (!stepId || stepId === 'overview') return 'overview';
+      return indexOf.get(stepId) ?? 'overview';
+    }
+
+    // On wide screens, the step whose top has passed the middle of the window drives the diagram.
+    const readingLine = () => window.innerHeight * 0.5;
+    function stepAtReadingLine(): Mode {
+      let found = steps[0];
+      for (const step of steps) if (step.getBoundingClientRect().top <= readingLine()) found = step;
+      return modeFor(found.dataset.xdStep);
+    }
+
+    function layoutChanged() {
+      svg!.setAttribute('viewBox', (wide.matches ? data.viewBox : data.viewBoxNarrow)!);
+      show(exploded ? (wide.matches ? stepAtReadingLine() : mode) : 'stacked', true);
+    }
+
+    // Start stacked and explode the first time the diagram comes into view.
+    let exploded = reducedMotion.matches;
+    layoutChanged();
+    if (!exploded) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          exploded = true;
+          io.disconnect();
+          show(wide.matches ? stepAtReadingLine() : 'overview');
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(svg);
+    }
+    wide.addEventListener('change', layoutChanged);
+
+    let queued = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (queued || !exploded || !wide.matches) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          const next = stepAtReadingLine();
+          if (next !== mode) show(next);
+        });
+      },
+      { passive: true },
+    );
+
+    function go(stepId: string, fromNextButton = false) {
+      exploded = true;
+      show(modeFor(stepId));
+      const step = steps.find((s) => s.dataset.xdStep === stepId);
+      if (!step) return;
+      const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+      if (wide.matches) {
+        window.scrollTo({ top: step.getBoundingClientRect().top + window.scrollY - readingLine() + 2, behavior });
+      } else if (fromNextButton) {
+        // Bring the diagram back into view so the reader sees the layer change.
+        root.querySelector('.xd-stage')?.scrollIntoView({ block: 'start', behavior });
+      }
+    }
+
+    goButtons.forEach((b) => b.addEventListener('click', () => go(b.dataset.xdGo!)));
+    nextButtons.forEach((b) => b.addEventListener('click', () => go(b.dataset.xdGo!, true)));
+    layers.forEach((el) => el.addEventListener('click', () => go(el.dataset.xdLayer!)));
+
+    // Arrow keys move between the layer buttons, like a toolbar.
+    root.querySelector('.xd-jump')?.addEventListener('keydown', (event) => {
+      const e = event as KeyboardEvent;
+      const at = goButtons.indexOf(document.activeElement as HTMLButtonElement);
+      const delta = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
+      if (at === -1 || !delta) return;
+      e.preventDefault();
+      const next = goButtons[(at + delta + goButtons.length) % goButtons.length];
+      next.focus();
+      go(next.dataset.xdGo!);
+    });
+
+    audienceButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        root.dataset.audience = b.dataset.xdAudience;
+        audienceButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === b)));
+      }),
+    );
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-xd]').forEach(setup);
+</script>
+
+<style>
+  .xd { padding: 0 0 1rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+  .xd-body { display: grid; gap: 1.5rem; }
+
+  /* Diagram */
+  .xd-svg { display: block; width: 100%; height: auto; max-height: 80vh; margin: 0 auto; overflow: visible; font-family: var(--font); }
+  .xd-plate { fill: var(--surface); fill-opacity: 0.86; stroke: var(--subtle); stroke-width: 1; stroke-linejoin: round; }
+  .xd-plate-side { fill: var(--line); stroke: var(--subtle); stroke-width: 1; stroke-linejoin: round; }
+  .xd-plate-front { fill: color-mix(in srgb, var(--line) 70%, var(--subtle)); }
+  .xd-item-top { fill: var(--bg); stroke: var(--subtle); stroke-width: 1; stroke-linejoin: round; }
+  .xd-item-left { fill: var(--line); stroke: var(--subtle); stroke-width: 1; stroke-linejoin: round; }
+  .xd-item-right { fill: color-mix(in srgb, var(--line) 60%, var(--subtle)); stroke: var(--subtle); stroke-width: 1; stroke-linejoin: round; }
+  .xd-label rect { fill: var(--surface); fill-opacity: 0.94; stroke: var(--subtle); stroke-opacity: 0.5; }
+  .xd-label text { fill: var(--fg); font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .xd-number circle { fill: var(--surface); stroke: var(--subtle); }
+  .xd-number text { fill: var(--muted); font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .xd-link { stroke: var(--subtle); stroke-width: 1.5; stroke-dasharray: 4 5; fill: none; }
+
+  /* Focus: the selected layer in colour, everything else in grey and faded */
+  .xd.has-active .xd-layer:not(.is-active) { opacity: 0.38; }
+  .xd.has-active .xd-link:not(.is-active) { opacity: 0.25; }
+  .xd-layer.is-active .xd-plate { stroke: var(--accent); stroke-width: 1.5; fill-opacity: 0.95; }
+  .xd-layer.is-active .xd-plate-side { stroke: var(--accent); }
+  .xd-layer.is-active .xd-item-top { fill: var(--accent-soft); stroke: var(--accent); }
+  .xd-layer.is-active .xd-item-left,
+  .xd-layer.is-active .xd-item-right { fill: color-mix(in srgb, var(--accent) 55%, var(--surface)); stroke: var(--accent); }
+  .xd-layer.is-active .xd-label rect { stroke: var(--accent); }
+  .xd-layer.is-active .xd-number circle { fill: var(--accent); stroke: var(--accent); }
+  .xd-layer.is-active .xd-number text { fill: var(--bg); }
+  .xd-link.is-active { stroke: var(--accent); stroke-width: 2; }
+  .xd.is-enhanced .xd-layer { cursor: pointer; }
+
+  /* Steps: a plain list when JavaScript is off */
+  .xd-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; max-width: var(--measure); }
+  .xd-step h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .xd-step p { margin-bottom: 0.6rem; }
+  .xd-intro { font-size: 1.1rem; color: var(--muted); }
+  .xd-hint { font-size: 0.95rem; color: var(--subtle); }
+  .xd-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+  .xd-audience-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--subtle); margin: 0.9rem 0 0.25rem !important; }
+  .xd-parts, .xd-supports ul { padding-left: 1.1rem; margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .xd-parts li, .xd-supports li { margin-bottom: 0.3rem; }
+  .xd-parts strong, .xd-supports strong { color: var(--fg); }
+
+  .xd-badge {
+    display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%;
+    border: 1px solid currentColor; font-size: 0.75rem; font-weight: 700; letter-spacing: 0; flex: none;
+  }
+
+  /* Controls (shown only when JavaScript runs) */
+  .xd-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .xd-controls[hidden] { display: none; }
+  .xd-audience, .xd-jump { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .xd-controls button {
+    font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--muted); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem;
+  }
+  .xd-controls button:hover { border-color: var(--subtle); color: var(--fg); }
+  .xd-controls button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .xd-jump .xd-badge { width: 1.2rem; height: 1.2rem; font-size: 0.7rem; }
+
+  /* Enhanced: plain English or technical */
+  .xd.is-enhanced[data-audience='plain'] .xd-technical,
+  .xd.is-enhanced[data-audience='technical'] .xd-plain { display: none; }
+  .xd.is-enhanced .xd-audience-label { display: none; }
+  .xd.is-enhanced .xd-supports .xd-audience-label { display: block; }
+
+  .xd-next {
+    font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.85rem; margin-top: 0.75rem; min-height: 2.5rem;
+  }
+  .xd-next:hover { border-color: var(--accent); }
+  .xd-next[hidden] { display: none; }
+
+  /* Narrow screens: one layer at a time, chosen with the buttons */
+  .xd.is-enhanced .xd-step:not(.is-current) { display: none; }
+  .xd.is-enhanced .xd-jump-name { display: none; }
+
+  /* Wide screens: the diagram sticks beside the text and scrolling lifts the layers */
+  @media (min-width: 56rem) {
+    .xd-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    .xd.is-enhanced .xd-stage { position: sticky; top: 4.75rem; }
+    .xd.is-enhanced .xd-svg { max-height: calc(100vh - 10rem); }
+    .xd.is-enhanced .xd-jump-name { display: inline; }
+    .xd.is-enhanced .xd-step,
+    .xd.is-enhanced .xd-step:not(.is-current) { display: block; min-height: 70vh; opacity: 0.4; transition: opacity 0.3s; }
+    .xd.is-enhanced .xd-step.is-current { opacity: 1; }
+    .xd.is-enhanced .xd-step:first-child { padding-top: 2rem; }
+    .xd.is-enhanced .xd-step:last-child { min-height: 0; padding-bottom: 30vh; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .xd-layer, .xd-link { transition: opacity 0.3s; }
+    .xd-link.is-active { animation: xd-flow 1.2s linear infinite; }
+  }
+  @keyframes xd-flow { to { stroke-dashoffset: -18; } }
+
+  @media print {
+    .xd-controls { display: none !important; }
+    .xd-next { display: none !important; }
+    .xd.is-enhanced .xd-stage { position: static; }
+    .xd.is-enhanced .xd-step { display: block !important; min-height: 0 !important; opacity: 1 !important; padding: 0 !important; }
+    .xd .xd-plain, .xd .xd-technical { display: block !important; }
+  }
+</style>
