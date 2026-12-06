@@ -20,7 +20,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "parse5": "^7.3.0",
-    "preact": "^10.29.8",
+    "preact": "^11.2.0",
     "typescript": "^6.0.3"
   }
 }
