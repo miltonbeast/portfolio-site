@@ -30,6 +30,15 @@ const site = Astro.site!.host;
       </div>
     </section>
 
+    {profile.approach.length > 0 && (
+      <section aria-labelledby="cv-approach">
+        <h2 id="cv-approach">How I build with AI</h2>
+        <ul class="prose">
+          {profile.approach.map((point) => <li><strong>{point.title}.</strong> {point.body}</li>)}
+        </ul>
+      </section>
+    )}
+
     {profile.experience.length > 0 && (
       <section aria-labelledby="cv-experience">
         <h2 id="cv-experience">Experience</h2>

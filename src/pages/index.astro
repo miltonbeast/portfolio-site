@@ -19,10 +19,32 @@ const featured = projects.slice(0, 6);
     </div>
   </section>
 
+  {profile.proof.length > 0 && (
+    <section aria-label="At a glance">
+      <ul class="proof">
+        {profile.proof.map((item) => (
+          <li><strong>{item.value}</strong><span>{item.label}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {profile.approach.length > 0 && (
+    <section aria-labelledby="approach">
+      <p class="eyebrow">Approach</p>
+      <h2 id="approach">How I build with AI</h2>
+      <ol class="points">
+        {profile.approach.map((point) => (
+          <li><h3>{point.title}</h3><p>{point.body}</p></li>
+        ))}
+      </ol>
+    </section>
+  )}
+
   {featured.length > 0 && (
     <section aria-labelledby="work">
       <p class="eyebrow">Work</p>
-      <h2 id="work">Projects</h2>
+      <h2 id="work">Projects that show it working</h2>
       <div class="grid">
         {featured.map((project) => <ProjectCard project={project} />)}
       </div>
