@@ -149,6 +149,18 @@ A scheduled GitHub Actions job checks every 30 minutes that the site answers ove
 
 A subscription budget of £10 a month emails me at 50%, 80% and 100% of actual spend and when the forecast passes 100%. Azure Policy blocks any resource group without the five standard tags, so every pound is attributable to a project.
 
+## How AI built it
+
+I built this site, and everything on it, with Claude Code as my engineering partner. The way it works is the same way I would run AI assisted delivery in a team:
+
+1. **I set the goal and the rules.** Written standards in the repository cover naming, tagging, access, budgets and policy, so the AI works inside the same constraints every time.
+2. **AI drafts the change on its own branch** and opens a pull request that explains what it did and why.
+3. **An automated build checks it.** The typed content schema, the Astro build and the workflow all have to pass before a merge is possible.
+4. **I review and decide.** Nothing reaches `main`, and so nothing goes live, without my review and merge.
+5. **Infrastructure changes are previewed.** A what-if shows exactly what will change in Azure before I approve it.
+
+The result is speed without losing control: features like the exploded layer diagram, the private demo access model and the Firebird concept each went from an idea to live in a day or two, with a full audit trail in the pull request history.
+
 ## Limitations
 
 - The Free plan allows two custom domains per app, which is exactly the apex and `www`.

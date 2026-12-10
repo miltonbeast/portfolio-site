@@ -126,6 +126,17 @@ section { padding: 3.5rem 0 0; }
 .card .access .button { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
 .private-note { margin: 1rem 0 0; max-width: var(--measure); color: var(--muted); font-size: 0.95rem; }
 
+/* At a glance numbers and approach */
+.proof { list-style: none; padding: 1.5rem 0; margin: 0; display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof li { display: flex; flex-direction: column; gap: 0.25rem; }
+.proof strong { font-size: 1.9rem; line-height: 1.1; color: var(--accent); letter-spacing: -0.02em; }
+.proof span { font-size: 0.92rem; color: var(--muted); }
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); counter-reset: point; }
+.points li { counter-increment: point; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.points li::before { content: counter(point, decimal-leading-zero); display: block; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+.points h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.points p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
 /* Skills and timeline */
 .skills { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 .skills h3 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin-bottom: 0.6rem; }
