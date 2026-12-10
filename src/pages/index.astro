@@ -1,101 +1,244 @@
 ---
-import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Contact from '../components/Contact.astro';
+import '../styles/diorama.css';
 import { profile } from '../data/profile';
-import { getProjects } from '../lib';
+import { accessHref } from '../lib';
 
-const projects = await getProjects();
-const featured = projects.slice(0, 6);
+const fullTitle = `${profile.name}: ${profile.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const { email, linkedin, github } = profile.links;
+const myPracticeHref = accessHref('{my}practice');
+const myDentistHref = accessHref('mydentist website redesign concept');
 ---
-<Base>
-  <section class="hero" aria-labelledby="intro">
-    <p class="eyebrow">{profile.location ? `${profile.name} · ${profile.location}` : profile.name}</p>
-    <h1 id="intro">{profile.headline}</h1>
-    <p class="lead">{profile.intro}</p>
-    <div class="actions">
-      <a class="button primary" href="/projects">See my projects</a>
-      <a class="button" href="/cv">Read my CV</a>
-    </div>
-  </section>
+<!doctype html>
+<html lang="en-GB" data-view="simply" data-tone="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={profile.intro} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#141a22" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={profile.intro} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#world-2">Skip to projects</a>
 
-  {profile.proof.length > 0 && (
-    <section aria-label="At a glance">
-      <ul class="proof">
-        {profile.proof.map((item) => (
-          <li><strong>{item.value}</strong><span>{item.label}</span></li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  {profile.approach.length > 0 && (
-    <section aria-labelledby="approach">
-      <p class="eyebrow">Approach</p>
-      <h2 id="approach">How I build with AI</h2>
-      <ol class="points">
-        {profile.approach.map((point) => (
-          <li><h3>{point.title}</h3><p>{point.body}</p></li>
-        ))}
-      </ol>
-    </section>
-  )}
-
-  {featured.length > 0 && (
-    <section aria-labelledby="work">
-      <p class="eyebrow">Work</p>
-      <h2 id="work">Projects that show it working</h2>
-      <div class="grid">
-        {featured.map((project) => <ProjectCard project={project} />)}
+    <header class="corner-header" id="corner-header" aria-label="Site controls">
+      <button type="button" class="wordmark" id="btn-home">{profile.name}</button>
+      <div class="corner-actions">
+        <div class="view-toggle" role="group" aria-label="Explanation level">
+          <button type="button" aria-pressed="true" data-set-view="simply">Simply</button>
+          <button type="button" aria-pressed="false" data-set-view="technically">Technically</button>
+        </div>
+        <a class="chrome-link hide-sm" href="/projects">Projects</a>
+        <a class="chrome-link" href="/cv">CV</a>
+        <button type="button" class="chrome-link hide-sm" data-jump="0.95">Contact</button>
       </div>
-      {projects.length > featured.length && <p><a href="/projects">All {projects.length} projects</a></p>}
-    </section>
-  )}
+    </header>
 
-  {profile.about.length > 0 && (
-    <section aria-labelledby="about">
-      <p class="eyebrow">About</p>
-      <h2 id="about">How I work</h2>
-      <div class="prose">{profile.about.map((para) => <p>{para}</p>)}</div>
-    </section>
-  )}
+    <nav class="world-rail" id="world-rail" aria-label="Jump to project world">
+      <button type="button" data-jump="0.00" aria-current="true">Intro</button>
+      <button type="button" data-jump="0.30">Firebird</button>
+      <button type="button" data-jump="0.52">{'{my}practice'}</button>
+      <button type="button" data-jump="0.73">mydentist</button>
+      <button type="button" data-jump="0.95">Platform</button>
+    </nav>
 
-  {profile.skills.length > 0 && (
-    <section aria-labelledby="skills">
-      <p class="eyebrow">Skills</p>
-      <h2 id="skills">What I work with</h2>
-      <div class="skills">
-        {profile.skills.map((group) => (
-          <div>
-            <h3>{group.name}</h3>
-            <ul class="tags">{group.items.map((item) => <li>{item}</li>)}</ul>
+    <div class="scroll-track" id="scroll-track">
+      <main class="stage" id="main">
+        <!-- World 1: Opening Cover - Sussex Dawn Studio -->
+        <section class="world is-active" id="world-1" data-world-tone="light" aria-label="Introduction">
+          <div class="plane plane-bg" id="w1-bg">
+            <img
+              src="/diorama/w1-bg.webp"
+              alt="Misty Sussex dawn hills with a minimalist dark-timber and glass studio pavilion in the lower-left distance"
+              loading="eager"
+              fetchpriority="high"
+            />
           </div>
-        ))}
-      </div>
-    </section>
-  )}
 
-  {profile.experience.length > 0 && (
-    <section aria-labelledby="experience">
-      <p class="eyebrow">Experience</p>
-      <h2 id="experience">Where I have worked</h2>
-      <ol class="timeline">
-        {profile.experience.slice(0, 3).map((role) => (
-          <li>
-            <span class="when">{role.start} to {role.end ?? 'now'}</span>
-            <h3>{role.title}, {role.organisation}</h3>
-            <p class="muted">{role.summary}</p>
-          </li>
-        ))}
-      </ol>
-      <p><a href="/cv">Full CV</a></p>
-    </section>
-  )}
+          <div class="cover-title-plane" id="w1-title">
+            <h1 class="cover-h1">{profile.name}</h1>
+          </div>
 
-  <section aria-labelledby="contact" id="contact">
-    <p class="eyebrow">Contact</p>
-    <h2>Get in touch</h2>
-    <p class="prose muted">Interested in something here, would like access to one of my private demos, or want to talk about a role or a project? I'd be glad to hear from you.</p>
-    <Contact />
-  </section>
-</Base>
+          <div class="plane plane-fg" id="w1-fg" aria-hidden="true">
+            <img src="/diorama/w1-fg.webp" alt="" class="pos-right-bottom" loading="eager" fetchpriority="high" />
+          </div>
+
+          <div class="cover-copy-plane" id="w1-copy">
+            <div class="cover-copy-inner">
+              <p class="cover-lead v-simply">{profile.headline}</p>
+              <p class="cover-lead v-tech">
+                Infrastructure engineer building with AI: four working projects shipped in a month, zero manual deploys, under £1 a month to host.
+              </p>
+              <div class="beat-actions">
+                <button type="button" class="cta-dark" data-jump="0.30">Step inside the projects &darr;</button>
+                <a class="quiet-action" href="/cv">Read my CV</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- World 2: Firebird Brewing Co. - Golden-Hour Sussex Taproom -->
+        <section class="world" id="world-2" data-world-tone="dark" aria-label="Firebird Brewing Co. website concept">
+          <div class="plane plane-bg" id="w2-bg">
+            <img
+              src="/diorama/w2-bg.webp"
+              alt="Warm golden-hour Sussex craft brewery taproom with gleaming copper brewing vessels and oak bar on the right"
+              decoding="async"
+            />
+          </div>
+          <div class="mobile-veil" aria-hidden="true"></div>
+          <div class="plane plane-fg" id="w2-fg" aria-hidden="true">
+            <img src="/diorama/w2-fg.webp" alt="" class="pos-right-center" decoding="async" />
+          </div>
+
+          <div class="beat beat-firebird on-dark" id="w2-beat">
+            <h2 class="beat-h2">Eight working pages from bar to online shop</h2>
+            <p class="beat-body v-simply">
+              A fresh website concept for Firebird Brewing Co. in Rudgwick, West Sussex. Built with AI in days so people could click through taproom hours, live events, the party beer planner and buying beer online.
+            </p>
+            <p class="beat-body v-tech">
+              Fluid 4 KB Preact renderer paired with scripts/build-firebird.mjs to convert Claude design canvas templates into eight static pages under strict CSP with self-hosted fonts at martyneast.co.uk/demos/firebird/.
+            </p>
+            <p class="beat-meta">
+              <span class="v-simply">Live public demo &middot; Designed and built with AI</span>
+              <span class="v-tech">Preact (4 KB) &middot; Node build script &middot; Azure Static Web Apps (£0 extra)</span>
+            </p>
+            <div class="beat-actions">
+              <a class="cta-light" href="/demos/firebird/">Open live demo &rarr;</a>
+              <a class="quiet-action" href="/projects/firebird-redesign">Read case study</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- World 3: {my}practice - Sunlit Multi-Site Dental Clinic Atrium -->
+        <section class="world" id="world-3" data-world-tone="light" aria-label="{my}practice cloud practice management concept">
+          <div class="plane plane-bg" id="w3-bg">
+            <img
+              src="/diorama/w3-bg.webp"
+              alt="Bright architectural British dental clinic atrium with curved birch reception desk and frosted glass suites on the left"
+              decoding="async"
+            />
+          </div>
+          <div class="mobile-veil" aria-hidden="true"></div>
+          <div class="plane plane-fg" id="w3-fg" aria-hidden="true">
+            <img src="/diorama/w3-fg.webp" alt="" class="pos-left-bottom" decoding="async" />
+          </div>
+
+          <div class="beat beat-mypractice on-light" id="w3-beat">
+            <h2 class="beat-h2">From morning diary to regional reporting</h2>
+            <p class="beat-body v-simply">
+              {'{my}practice'} is a working cloud practice management concept for a multi-site dental group - spanning appointment diaries, gap-filling recalls, clinical charting, NHS and private payments, and area manager roll-ups.
+            </p>
+            <p class="beat-body v-tech">
+              Single-page browser prototype built with Claude using 100% made-up clinical, patient and claim-batch datasets, hosted on Azure Container Apps behind revocable single-person signed invite links (noindex).
+            </p>
+            <p class="beat-meta">
+              <span class="v-simply">Private demo &middot; Made-up data only &middot; Shared by personal invite</span>
+              <span class="v-tech">HTML, CSS, JavaScript &middot; Claude &middot; Azure Container Apps &middot; Signed invites</span>
+            </p>
+            <div class="beat-actions">
+              <a class="cta-dark" href={myPracticeHref}>Ask me for access</a>
+              <a class="quiet-action" href="/projects/mypractice">Read case study</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- World 4: mydentist Redesign - Accessible Clinic Entrance Courtyard -->
+        <section class="world" id="world-4" data-world-tone="light" aria-label="mydentist website redesign concept">
+          <div class="plane plane-bg" id="w4-bg">
+            <img
+              src="/diorama/w4-bg.webp"
+              alt="Welcoming contemporary British clinic entrance courtyard with a gentle step-free limestone ramp and warm oak fins"
+              decoding="async"
+            />
+          </div>
+          <div class="mobile-veil" aria-hidden="true"></div>
+          <div class="plane plane-fg" id="w4-fg" aria-hidden="true">
+            <img src="/diorama/w4-fg.webp" alt="" class="pos-right-bottom" decoding="async" />
+          </div>
+
+          <div class="beat beat-mydentist on-light" id="w4-beat">
+            <h2 class="beat-h2">Clear care for the moment people arrive</h2>
+            <p class="beat-body v-simply">
+              An unofficial redesign of the mydentist website built around one clear action per screen - helping people in pain, new patients or parents compare NHS, {'{my}options'} and private care side by side.
+            </p>
+            <p class="beat-body v-tech">
+              Accessibility-first semantic HTML and CSS crafted with Claude from public information only, refined screen by screen for desktop and mobile, and shared via revocable signed links on Azure Container Apps.
+            </p>
+            <p class="beat-meta">
+              <span class="v-simply">Private demo &middot; Public information only &middot; Accessible by design</span>
+              <span class="v-tech">HTML, CSS, Accessibility &middot; Claude &middot; Azure Container Apps</span>
+            </p>
+            <div class="beat-actions">
+              <a class="cta-dark" href={myDentistHref}>Ask me for access</a>
+              <a class="quiet-action" href="/projects/mydentist-redesign">Read case study</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- World 5: This Website / Platform & Contact Finale - Twilight Observatory -->
+        <section class="world" id="world-5" data-world-tone="dark" aria-label="This website platform, CV and contact">
+          <div class="plane plane-bg" id="w5-bg">
+            <img
+              src="/diorama/w5-bg.webp"
+              alt="Twilight coastal engineering observatory overlooking dark blue water with a warm brass lamp over a dark oak desk"
+              decoding="async"
+            />
+          </div>
+          <div class="mobile-veil" aria-hidden="true"></div>
+          <div class="plane plane-fg" id="w5-fg" aria-hidden="true">
+            <img src="/diorama/w5-fg.webp" alt="" class="pos-left-center" decoding="async" />
+          </div>
+
+          <div class="beat beat-platform on-dark" id="w5-beat">
+            <h2 class="beat-h2" id="contact">Four shipped AI builds, under £1 a month</h2>
+            <p class="beat-body v-simply">
+              AI lets one person move at the pace of a small team; the engineering around it is what makes that speed safe to rely on. Every project here is in source control, deployed through CI/CD and documented, so this site is part of the evidence.
+            </p>
+            <p class="beat-body v-tech">
+              Astro and TypeScript on Azure Static Web Apps (Free), Bicep with what-if previews, Azure DNS (~£0.40/mo, SPF -all, DMARC p=reject), Azure Policy enforcing five tags, £10 budget alerts and 30-minute GitHub Actions uptime checks.
+            </p>
+            <p class="beat-meta">
+              <span class="v-simply">0 manual deploys &middot; 0 real patient records &middot; Under £1/month to host</span>
+              <span class="v-tech">HSTS + strict CSP &middot; ~£0.40/month &middot; Protected main + automated CI/CD</span>
+            </p>
+            <div class="beat-actions">
+              <a class="cta-light" href="/cv">Read my CV</a>
+              <a class="quiet-action" href="/projects/portfolio-site">How this site works</a>
+              <a class="quiet-action" href="/projects">All projects</a>
+            </div>
+
+            <div class="finale-links" aria-label="Contact links">
+              {email && <a href={`mailto:${email}`}>{email}</a>}
+              {linkedin && <a href={linkedin}>LinkedIn</a>}
+              {github && <a href={github}>GitHub</a>}
+              <a href="https://github.com/miltonbeast/portfolio-site">Source on GitHub</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Physical one-way transition barriers -->
+        <div class="wipe-layer" aria-hidden="true">
+          <div class="wipe-pillar" id="wipe-12"></div>
+          <div class="wipe-door wipe-door-left" id="wipe-23-l"></div>
+          <div class="wipe-door wipe-door-right" id="wipe-23-r"></div>
+          <div class="wipe-lintel" id="wipe-34"></div>
+          <div class="wipe-steel" id="wipe-45"></div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      import '../scripts/diorama';
+    </script>
+  </body>
+</html>
